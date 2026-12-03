@@ -34,7 +34,6 @@ export const nav = [
 export const ctaPrimary = { label: 'Ser proveedor', href: '/proveedores' };
 
 export const hero = {
-  eyebrow: 'Soluciones de asistencia en Panamá',
   title: 'Asistencia que responde cuando más importa.',
   text: 'Conectamos empresas y personas con soluciones de asistencia vial, hogar y salud.',
   cta: { label: 'Conoce nuestros servicios', href: '/servicios' },

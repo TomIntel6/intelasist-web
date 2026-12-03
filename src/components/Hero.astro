@@ -3,7 +3,6 @@ import { hero, services } from '../content/site';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy rise">
-    <p class="eyebrow">{hero.eyebrow}</p>
     <h1 id="hero-title">{hero.title}</h1>
     <p class="lead">{hero.text}</p>
     <div class="hero__actions">
@@ -39,10 +38,9 @@ import { hero, services } from '../content/site';
 
 <style>
   /* Móvil: una columna dentro de los márgenes normales */
-  .hero { display: grid; grid-template-columns: 1fr; gap: var(--s-8); padding: var(--s-8) var(--gutter) var(--s-12); background: var(--color-surface); }
+  .hero { display: grid; grid-template-columns: 1fr; gap: var(--s-8); padding: var(--s-6) var(--gutter) var(--s-12); background: var(--color-surface); }
   .hero__copy { max-width: 36rem; margin-inline: auto; text-align: center; }
   .hero__copy .lead { margin-inline: auto; }
-  .hero__copy .eyebrow { margin-bottom: var(--s-4); }
   .hero__copy h1 { margin-bottom: var(--s-4); }
   .hero__copy .lead { margin-bottom: var(--s-6); }
   .hero__actions { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
@@ -81,7 +79,7 @@ import { hero, services } from '../content/site';
     .hero {
       grid-template-columns: 1.05fr 0.95fr; gap: var(--s-12); align-items: center;
       width: 100%; max-width: var(--container); margin-inline: auto;
-      padding: var(--s-16) var(--gutter);
+      padding: var(--s-12) var(--gutter);
     }
     .hero__copy { max-width: none; margin-inline: 0; text-align: left; padding-right: var(--s-8); }
     .hero__copy .lead { margin-inline: 0; }
@@ -91,7 +89,7 @@ import { hero, services } from '../content/site';
     .hero__art { max-width: 600px; }
   }
   @media (min-width: 1200px) {
-    .hero { padding-block: var(--s-24); gap: var(--s-16); }
+    .hero { padding-block: var(--s-16); gap: var(--s-16); }
     .hero__panel { padding: var(--s-16) var(--s-12); }
   }
 </style>
