@@ -148,14 +148,17 @@ export const process = {
 };
 
 export const providers = {
-  title: 'Tu experiencia puede hacer la diferencia',
+  title: 'Tu experiencia puede hacer la diferencia', // CTA en portada y páginas interiores
+  // TODO(dirección): «la red más grande de Panamá» es una afirmación comparativa; confirmar respaldo antes de producción.
+  headline: 'Únete a la red más grande de Panamá',
   text: 'Si brindas servicios de asistencia, conoce cómo formar parte de nuestra red.',
   cta: { label: 'Solicitar inscripción', href: '/proveedores#inscripcion' },
   categories: ['Grúas y auxilio vial', 'Servicios para el hogar', 'Servicios de salud y bienestar', 'Otros servicios de asistencia'],
   benefits: [
     { name: 'Demanda real', text: 'Recibes solicitudes coordinadas por nuestro equipo, con la información necesaria para atender.' },
     { name: 'Relación directa', text: 'Comunicación clara con un equipo de operaciones que da seguimiento a cada servicio.' },
-    { name: 'Proceso ordenado', text: 'Solicitud, revisión y contacto. Sin promesas de aceptación automática.' },
+    // TODO(dirección): confirmar alcance público de la capacidad de IA en despacho.
+    { name: 'Despacho con inteligencia artificial', text: 'Nuestros sistemas de despacho integran inteligencia artificial para asignarte los servicios que mejor encajan con tu zona y tu capacidad, con la información completa desde el primer aviso.' },
   ],
   requirements: [
     'Empresa o persona con experiencia comprobable en el servicio que ofrece',
