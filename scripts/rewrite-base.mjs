@@ -30,9 +30,10 @@ const cssUrl = new RegExp(`url\\((['"]?)/(?!/|${esc}/)`, 'g');
 let n = 0;
 for (const file of await walk('dist')) {
   const src = await readFile(file, 'utf8');
+  // Function replacers: a `$` inside PAGES_BASE must never be read as a capture-group reference.
   const out = src
-    .replace(attr, `$1="${base}/`)
-    .replace(cssUrl, `url($1${base}/`);
+    .replace(attr, (_, k) => `${k}="${base}/`)
+    .replace(cssUrl, (_, q) => `url(${q}${base}/`);
   if (out !== src) { await writeFile(file, out); n++; }
 }
 console.log(`rewrite-base: ${n} archivo(s) actualizados con base "${base}"`);
