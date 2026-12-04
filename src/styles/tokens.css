@@ -38,6 +38,7 @@
   --color-border:           var(--brand-line);
   --color-border-strong:    var(--tint-200);
   --color-focus:            var(--brand-blue);
+  --color-border-input:     #7A8A9B; /* 3.5:1 sobre blanco: borde de campos (WCAG 1.4.11) */
   --color-error:            #B3261E;
   --color-success:          #1E6B3A;
 

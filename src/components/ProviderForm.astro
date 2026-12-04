@@ -14,7 +14,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
 ---
 <form class="form" id="inscripcion" novalidate data-provider-form data-mode={mode} data-to={company.email.display} aria-describedby="form-help">
   <p id="form-help" class="form__help">
-    Completa la solicitud inicial. Nuestro equipo la revisará y te contactará. No solicitamos documentos ni datos bancarios en esta etapa.
+    Completa la solicitud inicial. Nuestro equipo la revisará y te contactará. No solicitamos documentos ni datos bancarios en esta etapa. Los campos marcados con * son obligatorios.
   </p>
 
   <div class="form__grid">
@@ -40,7 +40,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
     </div>
     <div class="field">
       <label for="f-provincia">Provincia o zona <span aria-hidden="true">*</span></label>
-      <select id="f-provincia" name="provincia" required>
+      <select id="f-provincia" name="provincia" required autocomplete="address-level1">
         <option value="">Selecciona una opción</option>
         {provinces.map((p) => <option value={p}>{p}</option>)}
         <option value="Varias provincias">Varias provincias</option>
@@ -94,7 +94,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
   .field label { font-weight: 700; color: var(--brand-navy); font-size: var(--fs-small); }
   .field input, .field select, .field textarea {
     font: inherit; width: 100%; min-height: 48px; padding: var(--s-3) var(--s-4);
-    border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: #fff; color: var(--color-text);
+    border: 1.5px solid var(--color-border-input); border-radius: var(--radius-sm); background: #fff; color: var(--color-text);
     transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
   }
   .field textarea { resize: vertical; min-height: 120px; }
@@ -108,7 +108,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
   .field--check .field__error { grid-column: 1 / -1; }
   .form__actions { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
   .form__status { margin-top: var(--s-4); font-weight: 600; }
-  .form__status:empty { display: none; }
+  .form__status:empty { margin-top: 0; } /* la región live permanece en el árbol de accesibilidad */
   .form__status--ok { color: var(--color-success); }
   .form__status--error { color: var(--color-error); }
   .form__status--info { color: var(--color-text-muted); }
@@ -139,7 +139,19 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
       if (err) { err.textContent = ok ? '' : msgs[el.name] ?? 'Campo requerido.'; err.hidden = ok; if (!ok) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby'); }
       return ok;
     };
-    fields().forEach((el) => el.addEventListener('blur', () => validate(el)));
+    // Un cambio de layout entre pointerdown y click (al ocultarse un mensaje de error) haría perder el clic.
+    // Por eso: (a) el error se limpia al corregir el campo (input/change), y (b) la validación al salir del
+    // campo se pospone hasta después del clic cuando hay un puntero presionado.
+    let pointerDown = false;
+    const deferred = new Set<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>();
+    document.addEventListener('pointerdown', () => { pointerDown = true; }, true);
+    document.addEventListener('pointerup', () => { pointerDown = false; setTimeout(() => { deferred.forEach(validate); deferred.clear(); }, 0); }, true);
+    fields().forEach((el) => {
+      el.addEventListener('blur', () => { if (pointerDown) deferred.add(el); else validate(el); });
+      el.addEventListener(el instanceof HTMLSelectElement || (el instanceof HTMLInputElement && el.type === 'checkbox') ? 'change' : 'input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') validate(el);
+      });
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
