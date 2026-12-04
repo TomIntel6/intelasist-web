@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Página no encontrada · Intelasist" description="La página que buscas no existe o fue movida." path="/404" noindex>
   <section class="section nf">
-    <div class="container">
-      <p class="eyebrow">Error 404</p>
+    <div class="container center-sm">
+      <span class="bar" aria-hidden="true"></span>
       <h1>No encontramos esa página.</h1>
       <p class="lead">Puede que el enlace haya cambiado. Estas rutas te llevan de vuelta.</p>
       <div class="nf__links">
@@ -17,7 +17,6 @@ import Base from '../layouts/Base.astro';
 </Base>
 <style>
   .nf { min-height: 60vh; background-color: var(--color-surface); }
-  .nf .eyebrow { margin-bottom: var(--s-4); }
   .nf h1 { margin-bottom: var(--s-4); }
   .nf__links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-8); align-items: center; margin-top: var(--s-8); }
 </style>

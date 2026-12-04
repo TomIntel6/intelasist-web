@@ -6,7 +6,10 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="/images/logo-intelasist-white.png" alt="Intelasist" width="1048" height="157" loading="lazy" />
+        <picture>
+          <source type="image/webp" srcset="/images/logo-intelasist-white-320.webp 320w, /images/logo-intelasist-white-480.webp 480w" sizes="160px" />
+          <img src="/images/logo-intelasist-white-320.png" alt="Intelasist" width="320" height="48" loading="lazy" />
+        </picture>
         <p class="footer__legal">{company.legalName}<br />{company.country}</p>
         <p class="footer__mission">{company.mission.text}</p>
       </div>
@@ -22,7 +25,7 @@ const year = new Date().getFullYear();
 
       <div>
         <h2 class="footer__h">Consultas y proveedores</h2>
-        <p class="footer__note">Empresas, alianzas e inscripción a la red</p>
+        <p class="footer__note">Empresas, alianzas e inscripción</p>
         <a class="footer__contact" href={company.email.href}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span>{company.email.display}</span>
@@ -39,7 +42,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__bottom">
-      <p>© {year} {company.legalName}. Todos los derechos reservados.</p>
+      <p>© {year} {company.legalName} · Todos los derechos reservados.</p>
       <p class="footer__mark" aria-hidden="true"></p>
     </div>
   </div>
@@ -51,6 +54,7 @@ const year = new Date().getFullYear();
   .footer__grid { display: grid; gap: var(--s-8); grid-template-columns: 1fr; text-align: center; }
   @media (min-width: 480px) { .footer__grid { text-align: left; } }
   @media (min-width: 480px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
+  @media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 1024px) { .footer__brand { grid-column: auto; } }
   @media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 0.8fr; gap: var(--s-12); } }
   .footer__brand img { width: 160px; height: auto; margin: 0 auto var(--s-4); }
@@ -64,7 +68,7 @@ const year = new Date().getFullYear();
   .footer__contact:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .footer__links { display: flex; flex-direction: column; gap: var(--s-1); align-items: center; }
   @media (min-width: 480px) { .footer__links { align-items: flex-start; } }
-  .footer__links a { display: inline-flex; align-items: center; min-height: 40px; color: #fff; text-decoration: none; }
+  .footer__links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
   .footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .footer__bottom { margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: var(--s-4); text-align: center; font-size: var(--fs-small); color: var(--color-text-on-dark-muted); }
   @media (min-width: 480px) { .footer__bottom { flex-direction: row; text-align: left; } }

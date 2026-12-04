@@ -4,7 +4,7 @@ import { process } from '../content/site';
 <section class="section section--dark steps" aria-labelledby="proceso-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow steps__eyebrow">Modelo operativo</p>
+      <span class="bar bar--on-dark" aria-hidden="true"></span>
       <h2 id="proceso-title">{process.title}</h2>
       <p class="lead">Cada caso sigue el mismo camino, sin importar el tipo de asistencia.</p>
     </div>
@@ -21,8 +21,6 @@ import { process } from '../content/site';
 </section>
 
 <style>
-  .steps__eyebrow { color: #8FB4D9; }
-  .steps__eyebrow::before { background: linear-gradient(90deg, #fff 0 50%, var(--brand-blue) 50% 100%); }
   .steps__list { display: grid; gap: var(--s-6); grid-template-columns: 1fr; position: relative; }
   .steps__item { position: relative; text-align: center; padding-top: var(--s-6); border-top: 1px solid rgba(255,255,255,0.18); }
   .steps__n { display: block; font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #8FB4D9; margin-bottom: var(--s-3); }

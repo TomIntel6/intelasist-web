@@ -14,7 +14,7 @@ import { services } from '../../content/site';
     <div class="container">
       <Breadcrumbs items={[{ label: 'Servicios' }]} />
       <div class="page-hero__copy">
-        <p class="eyebrow">Portafolio</p>
+        <span class="bar" aria-hidden="true"></span>
         <h1>Servicios de asistencia</h1>
         <p class="lead">Coordinamos soluciones de asistencia para empresas y sus clientes. Cada categoría sigue el mismo modelo: recepción, coordinación y seguimiento.</p>
       </div>
@@ -24,7 +24,7 @@ import { services } from '../../content/site';
   <section class="section">
     <div class="container">
       <div class="grid-3">
-        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+        {services.map((s, i) => <ServiceCard service={s} index={i} headingLevel="h2" />)}
       </div>
       <p class="muted small" style="margin-top: var(--s-8); max-width: 60ch;">
         El alcance de cada servicio se define en el programa acordado con cada empresa. Intelasist coordina la asistencia; no es una aseguradora ni un prestador médico.

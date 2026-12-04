@@ -6,7 +6,10 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
 <header class="header">
   <div class="container header__inner">
     <a href="/" class="header__logo" aria-label={`${company.brand} · Inicio`}>
-      <img src="/images/logo-intelasist.png" alt="Intelasist" width="1048" height="157" fetchpriority="high" />
+      <picture>
+        <source type="image/webp" srcset="/images/logo-intelasist-344.webp 344w, /images/logo-intelasist-516.webp 516w" sizes="(min-width: 768px) 172px, 150px" />
+        <img src="/images/logo-intelasist-344.png" alt="Intelasist" width="344" height="52" />
+      </picture>
     </a>
 
     <nav class="header__nav" aria-label="Principal">
@@ -30,7 +33,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
   <div id="mobile-menu" class="mobile" hidden data-mobile-menu>
     <div class="mobile__panel" role="dialog" aria-modal="true" aria-label="Menú">
       <div class="mobile__top">
-        <img src="/images/logo-intelasist.png" alt="Intelasist" width="150" height="22" />
+        <img src="/images/logo-intelasist-344.png" alt="Intelasist" width="344" height="52" />
         <button class="header__toggle" type="button" data-menu-close>
           <span class="visually-hidden">Cerrar menú</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -57,6 +60,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
   .header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 68px; }
   @media (min-width: 900px) { .header__inner { min-height: 80px; } }
   .header__logo { display: inline-flex; flex: none; }
+  .header__logo picture { display: contents; }
   .header__logo img { width: 150px; height: auto; }
   @media (min-width: 768px) { .header__logo img { width: 172px; } }
   .header__nav { display: none; }

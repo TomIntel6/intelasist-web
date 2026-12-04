@@ -7,7 +7,8 @@ import { company, services, type Service } from '../content/site';
 interface Props { service: Service }
 const { service } = Astro.props;
 const path = `/servicios/${service.slug}`;
-const site = 'https://intelasist.com';
+// Igual que SEOHead: dominio real en producción, subruta en la vista previa de GitHub Pages.
+const site = (Astro.site?.toString().replace(/\/$/, '') ?? 'https://intelasist.com') + import.meta.env.BASE_URL.replace(/\/$/, '');
 const others = services.filter((s) => s.slug !== service.slug);
 
 const jsonLd = [
@@ -33,11 +34,11 @@ const jsonLd = [
 ];
 ---
 <Base title={service.title} description={service.description} {path} {jsonLd}>
-  <section class="svc-hero">
+  <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={[{ label: 'Servicios', href: '/servicios' }, { label: service.name }]} />
-      <div class="svc-hero__copy">
-        <p class="eyebrow">Servicio en Panamá</p>
+      <div class="page-hero__copy">
+        <span class="bar" aria-hidden="true"></span>
         <h1>{service.h1}</h1>
         <p class="lead">{service.intro}</p>
       </div>
@@ -64,7 +65,7 @@ const jsonLd = [
   <section class="section section--alt">
     <div class="container svc-faq">
       <div class="section-head">
-        <p class="eyebrow">Preguntas frecuentes</p>
+        <span class="bar" aria-hidden="true"></span>
         <h2>Respuestas directas</h2>
       </div>
       <dl class="faq">
@@ -80,8 +81,8 @@ const jsonLd = [
 
   <section class="section">
     <div class="container svc-contact">
-      <div>
-        <p class="eyebrow">Cómo solicitarlo</p>
+      <div class="center-sm">
+        <span class="bar" aria-hidden="true"></span>
         <h2>Conversemos sobre tu operación</h2>
         <p class="lead">Cuéntanos qué necesitas y te orientamos sobre el alcance adecuado para tu empresa.</p>
       </div>
@@ -90,7 +91,7 @@ const jsonLd = [
         <a href={company.phone.href} class="link-arrow">{company.phone.display}</a>
       </div>
     </div>
-    <div class="container svc-others">
+    <div class="container svc-others center-sm">
       <h2 class="h3">Otros servicios</h2>
       <ul class="svc-others__list">
         {others.map((o) => (
@@ -109,11 +110,6 @@ const jsonLd = [
 </Base>
 
 <style>
-  .svc-hero { padding-block: var(--s-6) var(--s-12); background-color: var(--color-surface-alt); border-bottom: 1px solid var(--color-border); }
-  .svc-hero__copy { margin-top: var(--s-8); max-width: 44rem; }
-  .svc-hero__copy .eyebrow { margin-bottom: var(--s-4); }
-  .svc-hero__copy h1 { margin-bottom: var(--s-4); }
-  @media (min-width: 900px) { .svc-hero { padding-block: var(--s-8) var(--s-16); } }
   .svc-grid { display: grid; gap: var(--s-8); grid-template-columns: 1fr; }
   @media (min-width: 900px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-12); } }
   .mark { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
@@ -129,10 +125,10 @@ const jsonLd = [
   .faq__item dt { font-weight: 700; color: var(--brand-navy); font-size: 1.125rem; margin-bottom: var(--s-2); }
   .faq__item dd { margin: 0; color: var(--color-text-muted); }
   .svc-contact { display: grid; gap: var(--s-6); grid-template-columns: 1fr; align-items: center; }
-  .svc-contact .eyebrow { margin-bottom: var(--s-4); }
   .svc-contact .lead { margin-top: var(--s-4); }
   .svc-contact__actions { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-8); align-items: center; }
   @media (min-width: 900px) { .svc-contact { grid-template-columns: 1.3fr 0.7fr; } .svc-contact__actions { justify-content: flex-end; } }
   .svc-others { margin-top: var(--s-12); padding-top: var(--s-8); border-top: 1px solid var(--color-border); }
-  .svc-others__list { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-8); margin-top: var(--s-4); }
+  .svc-others__list { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-8); margin-top: var(--s-2); }
+  @media (max-width: 639px) { .svc-others__list { justify-content: center; } }
 </style>

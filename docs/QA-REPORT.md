@@ -65,3 +65,11 @@ Pendiente: lectura con NVDA/VoiceOver; axe como complemento.
 - El formulario usa `mailto:`; no hay prueba de entrega ni persistencia porque no existe integración aprobada.
 - El aviso de privacidad es borrador.
 - Contenido con `status: 'proposed'` no está aprobado por dirección.
+
+## Auditoría del equipo · 04/12/2026
+
+Cuatro agentes en paralelo (visual con Impeccable, accesibilidad, QA funcional, rendimiento) sobre la vista previa. Resultado antes: 0 enlaces rotos, 0 errores de consola, 0 overflow en 7 anchos; Lighthouse 100/100/100/100; Impeccable: etiquetas en versalitas sobre títulos en todas las páginas, salto de nivel de encabezado en /servicios, acento lateral en /privacidad; visual: H1 de portada en 4 líneas en escritorio, ~190 px vacíos sobre el CTA de proveedores, centrado móvil inconsistente, formulario/legal centrados en escritorio; defectos: «S.A..» en el pie, teléfono con paréntesis inicial rechazado, dominio fijo en JSON-LD de servicios.
+
+Correcciones aplicadas (commit «Auditoría del equipo»): barra bicolor en lugar de etiquetas; H1 a 14ch; CTA sin relleno superior; `.center-sm` para móvil; wrappers alineados a la izquierda; grid de 3 columnas desde 900 px; objetivos táctiles ≥ 44 px; `text-wrap`; `scroll-margin-top`; logo responsive WebP/PNG con `<picture>` (y soporte `srcset` en `rewrite-base.mjs`); animación del hero solo con opacidad; `rise` sin opacidad (el H1 es el LCP).
+
+Después: Impeccable 0 antipatrones en las 8 páginas; 0 overflow en 320–1440; 0 errores de consola; Lighthouse móvil en `/`: 100/100/100/100, LCP 1,35 s (antes 1,71), 85 KB (antes 126), elemento LCP = H1.

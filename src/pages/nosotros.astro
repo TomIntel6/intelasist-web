@@ -21,7 +21,7 @@ const values = [
     <div class="container">
       <Breadcrumbs items={[{ label: 'Nosotros' }]} />
       <div class="page-hero__copy">
-        <p class="eyebrow">Nosotros</p>
+        <span class="bar" aria-hidden="true"></span>
         <h1>Asistencia panameña, con servicio humano.</h1>
         <p class="lead">{company.legalName} es una empresa de soluciones de asistencia con operación en {company.country}. Trabajamos para empresas que necesitan responder bien a sus clientes cuando más lo necesitan.</p>
       </div>
@@ -30,8 +30,8 @@ const values = [
 
   <section class="section">
     <div class="container about">
-      <div class="about__mission">
-        <p class="eyebrow">Misión</p>
+      <div class="about__mission center-sm">
+        <span class="bar" aria-hidden="true"></span>
         <p class="about__quote">“{company.mission.text}”</p>
       </div>
       <div class="about__values">
@@ -52,8 +52,8 @@ const values = [
 
   <section class="section">
     <div class="container about__cov">
-      <div>
-        <p class="eyebrow">Cobertura</p>
+      <div class="center-sm">
+        <span class="bar" aria-hidden="true"></span>
         <h2>Operación en Panamá</h2>
       </div>
       <div class="prose">
@@ -68,8 +68,8 @@ const values = [
 
 <style>
   .about { display: grid; gap: var(--s-12); grid-template-columns: 1fr; }
-  .about__mission .eyebrow { margin-bottom: var(--s-4); }
-  .about__quote { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem); font-weight: 600; line-height: 1.4; color: var(--brand-navy); text-wrap: pretty; padding-left: var(--s-6); border-left: 4px solid; border-image: linear-gradient(180deg, var(--brand-navy) 0 50%, var(--brand-blue) 50% 100%) 1; }
+  .about__quote { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem); font-weight: 600; line-height: 1.4; color: var(--brand-navy); text-wrap: pretty; }
+  @media (min-width: 640px) { .about__quote { padding-left: var(--s-6); border-left: 4px solid; border-image: linear-gradient(180deg, var(--brand-navy) 0 50%, var(--brand-blue) 50% 100%) 1; } .about__mission .bar { display: none; } }
   .about__values h2 { margin-bottom: var(--s-6); }
   .values { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
   .values__item { padding: var(--s-6); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface-alt); }
@@ -78,6 +78,6 @@ const values = [
   @media (min-width: 640px) { .values { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) { .about { grid-template-columns: 1fr 1fr; gap: var(--s-16); } }
   .about__cov { display: grid; gap: var(--s-6); grid-template-columns: 1fr; }
-  .about__cov .eyebrow { margin-bottom: var(--s-4); }
+  .about__cov .prose { max-width: 60ch; }
   @media (min-width: 900px) { .about__cov { grid-template-columns: 0.8fr 1.2fr; gap: var(--s-16); } }
 </style>

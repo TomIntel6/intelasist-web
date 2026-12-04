@@ -33,7 +33,9 @@ for (const file of await walk('dist')) {
   // Function replacers: a `$` inside PAGES_BASE must never be read as a capture-group reference.
   const out = src
     .replace(attr, (_, k) => `${k}="${base}/`)
-    .replace(cssUrl, (_, q) => `url(${q}${base}/`);
+    .replace(cssUrl, (_, q) => `url(${q}${base}/`)
+    // srcset lleva varias URL separadas por coma
+    .replace(/srcset="([^"]*)"/g, (_, list) => `srcset="${list.split(',').map((e) => e.trim().replace(new RegExp(`^/(?!/|${esc}/)`), `${base}/`)).join(', ')}"`);
   if (out !== src) { await writeFile(file, out); n++; }
 }
 console.log(`rewrite-base: ${n} archivo(s) actualizados con base "${base}"`);

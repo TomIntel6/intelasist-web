@@ -65,31 +65,32 @@ import { hero, services } from '../content/site';
   }
   .hero__chip--accent { background: var(--brand-blue); border-color: var(--brand-blue) !important; }
 
-  .hero__path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.4s var(--ease) 200ms forwards; }
-  .hero__node { opacity: 0; animation: pop 400ms var(--ease) forwards; }
+  /* Solo opacidad: sin trabajo de layout en el hilo principal */
+  .hero__path { opacity: 0; animation: fade 900ms var(--ease) 200ms forwards; }
+  .hero__node { opacity: 0; animation: fade 400ms var(--ease) forwards; }
   .hero__node--1 { animation-delay: 300ms; } .hero__node--2 { animation-delay: 650ms; }
   .hero__node--3 { animation-delay: 1000ms; } .hero__node--4 { animation-delay: 1400ms; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.85); transform-origin: center; } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .hero__path { stroke-dashoffset: 0; animation: none; } .hero__node { opacity: 1; animation: none; } }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .hero__path, .hero__node { opacity: 1; animation: none; } }
 
   /* Escritorio: dos columnas dentro del contenedor; el panel es una tarjeta alineada
      con el borde derecho del contenedor (mismo eje que el botón del header) */
   @media (min-width: 900px) {
     .hero {
-      grid-template-columns: 1.05fr 0.95fr; gap: var(--s-12); align-items: center;
+      grid-template-columns: 1.15fr 0.85fr; gap: var(--s-12); align-items: center;
       width: 100%; max-width: var(--container); margin-inline: auto;
       padding: var(--s-12) var(--gutter);
     }
-    .hero__copy { max-width: none; margin-inline: 0; text-align: left; padding-right: var(--s-8); }
+    .hero__copy { max-width: none; margin-inline: 0; text-align: left; }
     .hero__copy .lead { margin-inline: 0; }
     .hero__chips { justify-content: flex-start; }
-    .hero__copy h1 { max-width: 11ch; }
+    .hero__copy h1 { max-width: 14ch; }
     .hero__panel { padding: var(--s-12) var(--s-10, 40px); min-height: 520px; justify-content: center; border-radius: 24px; }
     .hero__art { max-width: 600px; }
   }
   @media (min-width: 1200px) {
-    .hero { padding-block: var(--s-16); gap: var(--s-16); }
+    .hero { padding-block: var(--s-16); gap: var(--s-16); grid-template-columns: 1.05fr 0.95fr; }
+    .hero__copy { padding-right: var(--s-8); }
     .hero__panel { padding: var(--s-16) var(--s-12); }
   }
 </style>

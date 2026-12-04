@@ -30,7 +30,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
     </div>
     <div class="field">
       <label for="f-telefono">Teléfono <span aria-hidden="true">*</span></label>
-      <input id="f-telefono" name="telefono" type="tel" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder="+507 ..." />
+      <input id="f-telefono" name="telefono" type="tel" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder="+507 …" />
       <p class="field__error" id="e-telefono" hidden></p>
     </div>
     <div class="field">
@@ -68,7 +68,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
 
     <div class="field field--full field--check">
       <input id="f-privacidad" name="privacidad" type="checkbox" required />
-      <label for="f-privacidad">He leído el <a href="/privacidad">aviso de privacidad</a> y acepto el tratamiento de mis datos para esta solicitud. <span aria-hidden="true">*</span></label>
+      <label for="f-privacidad">He leído el <a href="/privacidad">aviso de privacidad</a> y acepto el tratamiento de mis datos para esta solicitud.&nbsp;<span aria-hidden="true">*</span></label>
       <p class="field__error" id="e-privacidad" hidden></p>
     </div>
   </div>
@@ -134,7 +134,7 @@ const mode: 'mailto' | 'endpoint' = 'mailto';
       const err = form.querySelector<HTMLElement>(`#e-${el.name}`);
       let ok = el instanceof HTMLInputElement && el.type === 'checkbox' ? el.checked : el.value.trim().length > 0;
       if (ok && el.name === 'correo') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim());
-      if (ok && el.name === 'telefono') ok = /^[+\d][\d\s().-]{6,24}$/.test(el.value.trim());
+      if (ok && el.name === 'telefono') ok = /^[+(\d][\d\s().-]{6,24}$/.test(el.value.trim());
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (err) { err.textContent = ok ? '' : msgs[el.name] ?? 'Campo requerido.'; err.hidden = ok; if (!ok) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby'); }
       return ok;
