@@ -148,7 +148,7 @@ export const process = {
 };
 
 export const providers = {
-  title: 'Tu experiencia puede hacer la diferencia', // CTA en portada y páginas interiores
+  title: 'Únete a la red más grande de Panamá', // CTA en portada y páginas interiores (misma afirmación que headline; ver TODO abajo)
   // TODO(dirección): «la red más grande de Panamá» es una afirmación comparativa; confirmar respaldo antes de producción.
   headline: 'Únete a la red más grande de Panamá',
   text: 'Si brindas servicios de asistencia, conoce cómo formar parte de nuestra red.',
