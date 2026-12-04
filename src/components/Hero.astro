@@ -18,7 +18,8 @@ import { hero } from '../content/site';
   -->
   <div class="hero__panel" aria-hidden="true">
     <!-- Escena: una solicitud llega al teléfono y el proveedor queda asignado en el mapa -->
-    <svg class="hero__art" viewBox="0 0 560 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- viewBox recortado para que la escena (teléfono + ruta + marcador) quede centrada con márgenes iguales -->
+    <svg class="hero__art" viewBox="15 32 560 348" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Teléfono -->
       <g class="hero__phone" transform="translate(60 56)" font-family="'Red Hat Display', system-ui, sans-serif">
         <!-- cuerpo y pantalla -->
@@ -70,7 +71,7 @@ import { hero } from '../content/site';
         </g>
       </g>
       <g font-family="'Red Hat Display', system-ui, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="middle">
-        <text class="hero__label hero__label--1" x="135" y="366">Solicitud recibida</text>
+        <text class="hero__label hero__label--1" x="135" y="354">Solicitud recibida</text>
         <text class="hero__label hero__label--2" x="440" y="262">Proveedor en camino</text>
       </g>
     </svg>
@@ -142,7 +143,6 @@ import { hero } from '../content/site';
     }
     .hero__copy { max-width: none; margin-inline: 0; text-align: left; }
     .hero__copy .lead { margin-inline: 0; }
-    .hero__chips { justify-content: flex-start; }
     .hero__copy h1 { max-width: 14ch; }
     .hero__panel { padding: var(--s-12) var(--s-10, 40px); min-height: 520px; justify-content: center; border-radius: 24px; }
     .hero__art { max-width: 600px; }
