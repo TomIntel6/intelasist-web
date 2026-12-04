@@ -21,7 +21,10 @@ import { hero } from '../content/site';
     <!-- viewBox recortado para que la escena (teléfono + ruta + marcador) quede centrada con márgenes iguales -->
     <svg class="hero__art" viewBox="15 32 560 348" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Teléfono -->
-      <g class="hero__phone" transform="translate(60 56)" font-family="'Red Hat Display', system-ui, sans-serif">
+      <!-- La traslación va en un grupo envolvente sin clase: una regla CSS `transform` sobre .hero__phone
+           anularía el atributo transform (así ocurrió con prefers-reduced-motion en Chrome) -->
+      <g transform="translate(60 56)" font-family="'Red Hat Display', system-ui, sans-serif">
+      <g class="hero__phone">
         <!-- cuerpo y pantalla -->
         <rect x="0" y="0" width="150" height="270" rx="26" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="4"/>
         <rect x="6" y="6" width="138" height="258" rx="21" fill="#163E64"/>
@@ -51,6 +54,7 @@ import { hero } from '../content/site';
           <rect x="56" y="68" width="52" height="6" rx="3" fill="#163E64" fill-opacity="0.35"/>
           <rect x="56" y="79" width="36" height="6" rx="3" fill="#163E64" fill-opacity="0.2"/>
         </g>
+      </g>
       </g>
       <!-- Ruta punteada hacia el proveedor -->
       <g class="hero__route" fill="#FFFFFF">
@@ -128,7 +132,8 @@ import { hero } from '../content/site';
   @keyframes drop { to { opacity: 1; transform: none; } }
   @keyframes ring { 0% { opacity: 0; } 20% { opacity: 0.7; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .hero__phone, .hero__card, .hero__dot, .hero__pin, .hero__label { opacity: 1; transform: none; animation: none; }
+    .hero__phone, .hero__dot, .hero__label { opacity: 1; animation: none; }
+    .hero__card, .hero__pin { opacity: 1; transform: none; animation: none; } /* solo los que animan transform */
     .hero__ring { animation: none; opacity: 0; }
     .hero__ring--1 { opacity: 0.45; }
   }
