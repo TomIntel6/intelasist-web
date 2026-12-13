@@ -1,5 +1,6 @@
 ---
 import { hero } from '../content/site';
+import PhoneJourney from './PhoneJourney.astro';
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy rise">
@@ -12,73 +13,13 @@ import { hero } from '../content/site';
   </div>
 
   <!--
-    Panel de marca (sin fotografía). La foto del sitio actual es un recurso Getty licenciado
-    por el constructor de GoDaddy y no se reutiliza. Sustituir el panel por fotografía propia o
-    licenciada cuando dirección la entregue: ver docs/ASSETS.md.
+    Panel de marca (sin fotografía): teléfono animado con el recorrido del servicio (PhoneJourney).
+    La foto del sitio actual es un recurso Getty licenciado por el constructor de GoDaddy y no se
+    reutiliza; si dirección entrega fotografía propia, ver docs/ASSETS.md.
+    El panel no lleva aria-hidden porque PhoneJourney tiene controles (pasos y pausa).
   -->
-  <div class="hero__panel" aria-hidden="true">
-    <!-- Escena: una solicitud llega al teléfono y el proveedor queda asignado en el mapa -->
-    <!-- viewBox recortado para que la escena (teléfono + ruta + marcador) quede centrada con márgenes iguales -->
-    <svg class="hero__art" viewBox="15 32 560 348" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Teléfono -->
-      <!-- La traslación va en un grupo envolvente sin clase: una regla CSS `transform` sobre .hero__phone
-           anularía el atributo transform (así ocurrió con prefers-reduced-motion en Chrome) -->
-      <g transform="translate(60 56)" font-family="'Red Hat Display', system-ui, sans-serif">
-      <g class="hero__phone">
-        <!-- cuerpo y pantalla -->
-        <rect x="0" y="0" width="150" height="270" rx="26" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="4"/>
-        <rect x="6" y="6" width="138" height="258" rx="21" fill="#163E64"/>
-        <rect x="55" y="13" width="40" height="10" rx="5" fill="#081A30"/>
-        <!-- barra de estado -->
-        <text x="18" y="24" font-size="9" font-weight="700" fill="#FFFFFF">10:24</text>
-        <rect x="103" y="20" width="2.5" height="4" rx="1" fill="#FFFFFF"/><rect x="107" y="18" width="2.5" height="6" rx="1" fill="#FFFFFF"/><rect x="111" y="16" width="2.5" height="8" rx="1" fill="#FFFFFF"/>
-        <rect x="118" y="16" width="15" height="8" rx="2" stroke="#FFFFFF" stroke-width="1"/><rect x="120" y="18" width="9" height="4" rx="1" fill="#FFFFFF"/>
-        <!-- mini mapa con punto de recogida y ruta -->
-        <g>
-          <rect x="16" y="106" width="118" height="90" rx="12" fill="#FFFFFF" fill-opacity="0.08"/>
-          <path d="M16 150H134M70 106V196M16 128Q75 124 134 140" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-          <path d="M34 178C50 172 60 160 92 140" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
-          <circle cx="34" cy="178" r="4" fill="#FFFFFF"/>
-          <circle cx="92" cy="140" r="8" fill="#0E62AC" stroke="#FFFFFF" stroke-width="2"/><circle cx="92" cy="140" r="3" fill="#FFFFFF"/>
-        </g>
-        <!-- botón de confirmación e indicador de inicio -->
-        <rect x="16" y="208" width="118" height="30" rx="15" fill="#0E62AC"/>
-        <text x="75" y="228" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Confirmar</text>
-        <rect x="52" y="252" width="46" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
-        <!-- tarjeta de notificación: la solicitud entra -->
-        <g class="hero__card">
-          <rect x="16" y="36" width="118" height="60" rx="14" fill="#FFFFFF"/>
-          <circle cx="38" cy="66" r="11" fill="#0E62AC"/>
-          <path d="M33 66l3.5 3.5 7-8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="56" y="61" font-size="9.5" font-weight="700" fill="#163E64">Nueva solicitud</text>
-          <rect x="56" y="68" width="52" height="6" rx="3" fill="#163E64" fill-opacity="0.35"/>
-          <rect x="56" y="79" width="36" height="6" rx="3" fill="#163E64" fill-opacity="0.2"/>
-        </g>
-      </g>
-      </g>
-      <!-- Ruta punteada hacia el proveedor -->
-      <g class="hero__route" fill="#FFFFFF">
-        <circle class="hero__dot" cx="232" cy="200" r="4.5"/>
-        <circle class="hero__dot" cx="266" cy="186" r="4.5"/>
-        <circle class="hero__dot" cx="300" cy="174" r="4.5"/>
-        <circle class="hero__dot" cx="334" cy="166" r="4.5"/>
-        <circle class="hero__dot" cx="368" cy="162" r="4.5"/>
-        <circle class="hero__dot" cx="400" cy="166" r="4.5"/>
-      </g>
-      <!-- Marcador de ubicación -->
-      <g transform="translate(440 206)">
-        <ellipse class="hero__ring hero__ring--1" cx="0" cy="2" rx="26" ry="9" stroke="#FFFFFF" stroke-width="2"/>
-        <ellipse class="hero__ring hero__ring--2" cx="0" cy="2" rx="40" ry="14" stroke="#FFFFFF" stroke-width="2"/>
-        <g class="hero__pin">
-          <path d="M0 0C-10-14-30-30-30-54a30 30 0 1 1 60 0C30-30 10-14 0 0Z" fill="#0E62AC" stroke="#FFFFFF" stroke-width="3"/>
-          <circle cx="0" cy="-54" r="11" fill="#FFFFFF"/>
-        </g>
-      </g>
-      <g font-family="'Red Hat Display', system-ui, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="middle">
-        <text class="hero__label hero__label--1" x="135" y="354">Solicitud recibida</text>
-        <text class="hero__label hero__label--2" x="440" y="262">Proveedor en camino</text>
-      </g>
-    </svg>
+  <div class="hero__panel">
+    <PhoneJourney />
     <ul class="hero__chips">
       <li class="hero__chip--accent">Atención 24/7</li>
     </ul>
@@ -100,12 +41,13 @@ import { hero } from '../content/site';
     position: relative; background: var(--brand-navy-deep); color: #fff;
     border-radius: var(--radius); padding: var(--s-6);
     display: flex; flex-direction: column; gap: var(--s-6); overflow: hidden;
+    container-type: inline-size; /* PhoneJourney acomoda sus pasos según el ancho del panel */
   }
   .hero__panel::before {
     content: ''; position: absolute; inset: auto -20% -40% auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
     background: var(--brand-blue); opacity: 0.35; filter: blur(60px); pointer-events: none;
   }
-  .hero__art { position: relative; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+  .hero__panel > :global(.pj) { position: relative; }
   .hero__chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
   .hero__chips li {
     display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-3);
@@ -113,30 +55,6 @@ import { hero } from '../content/site';
     font-family: var(--font-display); font-weight: 600; font-size: var(--fs-small); color: #fff;
   }
   .hero__chip--accent { background: var(--brand-blue); border-color: var(--brand-blue) !important; }
-
-  /* Secuencia (una sola vez): teléfono → entra la solicitud → ruta → el marcador cae y pulsa tres veces.
-     Casi todo es opacidad; los dos desplazamientos son cortos y únicos. */
-  .hero__phone { opacity: 0; animation: fade 500ms var(--ease) 100ms forwards; }
-  .hero__card { opacity: 0; transform: translateY(10px); animation: card 450ms var(--ease) 600ms forwards; }
-  .hero__dot { opacity: 0; animation: fade 300ms var(--ease) forwards; }
-  .hero__dot:nth-child(1) { animation-delay: 1050ms; } .hero__dot:nth-child(2) { animation-delay: 1150ms; }
-  .hero__dot:nth-child(3) { animation-delay: 1250ms; } .hero__dot:nth-child(4) { animation-delay: 1350ms; }
-  .hero__dot:nth-child(5) { animation-delay: 1450ms; } .hero__dot:nth-child(6) { animation-delay: 1550ms; }
-  .hero__pin { opacity: 0; transform: translateY(-16px); animation: drop 450ms cubic-bezier(.2,.9,.3,1.2) 1650ms forwards; }
-  .hero__ring { opacity: 0; animation: ring 1800ms ease-out 3; }
-  .hero__ring--1 { animation-delay: 2200ms; } .hero__ring--2 { animation-delay: 2600ms; }
-  .hero__label { opacity: 0; animation: fade 400ms var(--ease) forwards; }
-  .hero__label--1 { animation-delay: 700ms; } .hero__label--2 { animation-delay: 2100ms; }
-  @keyframes fade { to { opacity: 1; } }
-  @keyframes card { to { opacity: 1; transform: none; } }
-  @keyframes drop { to { opacity: 1; transform: none; } }
-  @keyframes ring { 0% { opacity: 0; } 20% { opacity: 0.7; } 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__phone, .hero__dot, .hero__label { opacity: 1; animation: none; }
-    .hero__card, .hero__pin { opacity: 1; transform: none; animation: none; } /* solo los que animan transform */
-    .hero__ring { animation: none; opacity: 0; }
-    .hero__ring--1 { opacity: 0.45; }
-  }
 
   /* Escritorio: dos columnas dentro del contenedor; el panel es una tarjeta alineada
      con el borde derecho del contenedor (mismo eje que el botón del header) */
@@ -150,7 +68,6 @@ import { hero } from '../content/site';
     .hero__copy .lead { margin-inline: 0; }
     .hero__copy h1 { max-width: 14ch; }
     .hero__panel { padding: var(--s-12) var(--s-10, 40px); min-height: 520px; justify-content: center; border-radius: 24px; }
-    .hero__art { max-width: 600px; }
   }
   @media (min-width: 1200px) {
     .hero { padding-block: var(--s-16); gap: var(--s-16); grid-template-columns: 1.05fr 0.95fr; }

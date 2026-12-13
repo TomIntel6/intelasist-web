@@ -1,6 +1,6 @@
 # Intelasist · Sitio corporativo
 
-Sitio estático mobile-first para **Intel Asistencia, S.A.** (Panamá), construido con [Astro](https://astro.build) 5, HTML semántico, CSS con tokens y JavaScript mínimo (menú móvil y validación del formulario).
+Sitio estático mobile-first para **Intel Asistencia, S.A.** (Panamá), construido con [Astro](https://astro.build) 5, HTML semántico, CSS con tokens y JavaScript mínimo (menú móvil, validación del formulario y teléfono animado del hero).
 
 > Estado: **desarrollo local / revisión de dirección**. No desplegar a producción sin aprobación (ver `docs/LAUNCH-CHECKLIST.md`).
 
@@ -48,8 +48,9 @@ src/
   styles/global.css      ← base, utilidades, botones
   layouts/Base.astro     ← <html>, skip-link, Header, Footer, SEOHead
   layouts/ServiceTemplate.astro
-  components/            ← Header, Hero, TrustStrip, ServiceCard, ProcessSteps,
+  components/            ← Header, Hero, PhoneJourney, TrustStrip, ServiceCard, ProcessSteps,
                             PartnerProof, ProviderCTA, ProviderForm, Breadcrumbs, SEOHead, Footer
+  scripts/phone-journey.js ← lógica del teléfono animado del hero (módulo externo)
   pages/                 ← rutas (ver docs/ROUTES.md) + sitemap.xml.ts
 public/
   fonts/redhat-*.woff2            ← Red Hat Display + Red Hat Text autoalojadas (subset latin, variables)
@@ -73,6 +74,6 @@ No existe integración de backend/CRM aprobada. El formulario valida en cliente 
 ## Decisiones clave
 
 - **Colores**: extraídos exclusivamente de intelasist.com y del logotipo oficial (`docs/BRAND-TOKENS.md`).
-- **Sin fotografía**: la imagen del sitio actual es un recurso Getty licenciado por GoDaddy y no se reutiliza. El hero usa una ilustración SVG de marca hasta que dirección entregue fotografía propia o licenciada.
+- **Sin fotografía**: la imagen del sitio actual es un recurso Getty licenciado por GoDaddy y no se reutiliza. El hero usa un teléfono animado de marca (`PhoneJourney`, ver `docs/ASSETS.md` y la excepción de colores de chat en `docs/BRAND-TOKENS.md`) hasta que dirección entregue fotografía propia o licenciada.
 - **Sin analítica ni cookies** hasta que dirección apruebe herramienta y política.
 - **Aviso de privacidad**: borrador estructural, pendiente del responsable legal.

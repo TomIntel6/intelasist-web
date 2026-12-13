@@ -76,3 +76,20 @@ Después: Impeccable 0 antipatrones en las 8 páginas; 0 overflow en 320–1440;
 
 ### Accesibilidad (04/12/2026)
 Lighthouse accesibilidad 100 y axe-core 4.10.2 sin violaciones en las 10 páginas. Hallazgos manuales corregidos: anillo de foco azul sobre fondos oscuros (2,1:1 → blanco, ≥ 11:1; WCAG 1.4.11); borde de campos del formulario 1,39:1 → `#7A8A9B` 3,5:1 (1.4.11); clic perdido tras un envío fallido por el desplazamiento del mensaje de error bajo el puntero (validación al salir del campo pospuesta hasta después del clic y limpieza del error al corregir; reproducción del agente ahora pasa en escritorio y móvil); región `role="status"` ya no se oculta con `display:none` (4.1.3); leyenda «Los campos marcados con * son obligatorios»; `autocomplete="address-level1"`; `inert` en `main`/`footer` con el menú móvil abierto; logo con área táctil de 44 px. Pendiente: prueba con lector de pantalla real (NVDA/VoiceOver), Safari/iOS y modo de alto contraste.
+
+## Teléfono animado del hero · 12/12/2026
+
+Instalación del componente `PhoneJourney` (pedido de dirección del 11/12/2026) y verificación sobre la build local con Chrome headless (Puppeteer), sin tocar dispositivos reales.
+
+- `npm run check` y `npm run build`: 0 errores, 10 páginas.
+- Acomodo medido: 1280 px → teléfono 230×468, panel 517×656, hero 784 px de alto, pasos en columna; 900 px → teléfono 219×446, panel 335 px; 390 px → teléfono 250×509, panel 350 px, sin desborde horizontal. Coincide con lo previsto en el handoff.
+- 0 errores de consola en los tres anchos; bucle de 34,4 s (apertura 4,4 s · canal 3,4 s · solicitud 11,9 s · seguimiento 8 s · encuesta 6,7 s) que reinicia sin errores.
+- Seguimiento: en 27 muestras por ancho (81 en total) la grúa y el pin del cliente quedaron siempre dentro del mapa y por encima de la tarjeta inferior.
+- Controles: las pestañas saltan a su paso (`aria-current="step"`), la pausa detiene el reloj y las animaciones CSS continuas y su nombre accesible cambia «Pausar»/«Reproducir», todo operable con teclado y con anillo de foco blanco de 3 px visible. Objetivos táctiles ≥ 44 px.
+- `prefers-reduced-motion`: sin reproducción automática; se muestra el chat completo con el botón «Reproducir»; las pestañas muestran el estado final de cada paso.
+- Sin JavaScript: se ve el chat fijo y los controles quedan ocultos.
+- Lighthouse móvil en `/`: 100/100/100/100; LCP 1,1 s (antes 1,35 s), CLS 0, TBT 0 ms, 105 KB transferidos. axe-core 4.14 sin violaciones a 1280 y 390 px y con movimiento reducido.
+- Build de GitHub Pages (`PAGES_BASE`): las imágenes del teléfono y el módulo JS quedan prefijados con `/intelasist-web`.
+- Corrección sobre el código entregado: el observador de visibilidad leía solo la primera entrada de cada llamada; cuando el navegador agrupaba dos cruces (salir y volver a entrar, p. ej. al cambiar el tamaño de la ventana) el teléfono quedaba detenido. Ahora manda la última entrada; reproducido 0/9 veces tras el cambio (antes 5/5 con el flujo de prueba).
+
+Pendiente: Safari iOS y Chrome Android reales, lector de pantalla y modo de alto contraste.

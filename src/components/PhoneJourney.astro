@@ -1,0 +1,417 @@
+---
+/**
+ * Teléfono animado del hero: apertura → canal → solicitud por chat → seguimiento en vivo → encuesta.
+ * Pedido por dirección (11/12/2026). Textos en `phoneJourney` de src/content/site.ts.
+ * La lógica vive en src/scripts/phone-journey.js; los tiempos, en los atributos data-* de este marcado.
+ * El mapa es el trazado real de calles de Ciudad de Panamá (© OpenStreetMap, ODbL): no redibujar los <path>.
+ * Imágenes: /images/cabina-whatsapp.png (foto de perfil de la cabina) y /images/logo-intelasist-344.png.
+ */
+import { phoneJourney as pj } from '../content/site';
+const { chat, tracking: track, survey } = pj;
+const phrases = JSON.stringify(pj.intro.map((p) => [p.text, p.clock]));
+const scriptText = JSON.stringify({
+  eta: track.etaMinutes, headline: track.headline, arrivedHeadline: track.arrivedHeadline, arrivedShort: track.arrivedShort,
+  unit: track.unit, onTheWay: track.onTheWay, onSite: track.onSite, pause: pj.controls.pause, play: pj.controls.play,
+});
+---
+<div class="pj" data-pj data-pj-text={scriptText} role="group" aria-label={pj.ariaLabel}>
+
+    <div class="pj-phone" aria-hidden="true">
+      <div class="pj-screenbox">
+        <div class="pj-notch"></div>
+        <div class="pj-status">
+          <span data-pj-clock>10:33</span>
+          <svg viewBox="0 0 40 10"><rect x="0" y="6" width="3" height="4" rx="1"/><rect x="5" y="4" width="3" height="6" rx="1"/><rect x="10" y="2" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="10" rx="1"/><rect x="23" y="0" width="17" height="10" rx="3" opacity=".35"/><rect x="25" y="2" width="11" height="6" rx="1.5"/></svg>
+        </div>
+
+        <!-- ===== Escena 1 · Apertura tipo comercial: saludos que se escriben y se borran ===== -->
+        <!-- La duración sale sola de las frases y de las velocidades TW del script. Cada frase: [texto, hora de la barra de estado] -->
+        <section class="pj-screen pj-intro" data-phrase="0">
+          <div class="pj-sky">
+            <!-- mañana: sol con rayos -->
+            <svg class="pj-sky__0" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#fff"/><path class="pj-rays" d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>
+            <!-- tarde: sol a medio esconderse en el horizonte -->
+            <svg class="pj-sky__1" viewBox="0 0 64 64"><path d="M19 39a13 13 0 0 1 26 0z" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M32 20v-6M43.9 24.9l3.8-4.6M20.1 24.9l-3.8-4.6M49.7 34.4l5.8-1.500M14.3 34.4l-5.8-1.500"/><path d="M6 44h52"/><path d="M17 51h30" opacity=".7"/><path d="M25 58h14" opacity=".45"/></g></svg>
+            <!-- noche: luna con estrellitas -->
+            <svg class="pj-sky__2" viewBox="0 0 64 64" fill="#fff"><path d="M46.9 41.3A19 19 0 1 1 27.3 16.1A16 16 0 0 0 46.9 41.3z"/><path class="pj-star" d="M51 4Q51 13 60 13Q51 13 51 22Q51 13 42 13Q51 13 51 4z"/><path class="pj-star" d="M58 26Q58 32 64 32Q58 32 58 38Q58 32 52 32Q58 32 58 26z"/><path class="pj-star" d="M37 1.5Q37 7 42.5 7Q37 7 37 12.5Q37 7 31.5 7Q37 7 37 1.5z"/></svg>
+          </div>
+          <div class="pj-intro__txt"><span data-pj-tw data-phrases={phrases}></span><i class="pj-caret"></i></div>
+        </section>
+
+        <!-- ===== Escena 2 · Canal y número (los tiempos data-* son locales a cada escena, en ms) ===== -->
+        <section class="pj-screen pj-splash" data-dur="3400" data-tab="0" data-clock='[[0,"10:30"]]'>
+          <!-- Icono genérico de chat. Si se quiere el logo oficial de WhatsApp, va aquí el archivo oficial de Meta, sin redibujarlo. -->
+          <div class="pj-splash__ico" data-at="200" data-pj-channel-icon><svg viewBox="0 0 48 48"><path d="M24 6C13.5 6 5 13.6 5 23c0 4.7 2.1 8.9 5.6 12L9 43l8.6-3.400c2 .6 4.1.9 6.400.9 10.5 0 19-7.6 19-17S34.5 6 24 6z" fill="#008069"/><g fill="#fff"><circle cx="16" cy="23" r="2.6"/><circle cx="24" cy="23" r="2.6"/><circle cx="32" cy="23" r="2.6"/></g></svg></div>
+          <div class="pj-splash__lbl" data-at="800">{pj.channel.label}</div>
+          <div class="pj-splash__num" data-type-at="1200" data-type-dur="900" data-text={pj.channel.number}></div>
+        </section>
+
+        <!-- ===== Escena 3 · Solicitud por chat: el flujo real del bot de la cabina ===== -->
+        <section class="pj-screen pj-chat" data-dur="11900" data-tab="0" data-poster data-clock='[[0,"10:31"],[5300,"10:32"],[8900,"10:33"]]'>
+          <header class="pj-chat__head">
+            <svg class="pj-chat__back" viewBox="0 0 10 17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 1.5 8.5 8 15.5"/></svg>
+            <div class="pj-chat__avatar"><img src="/images/cabina-whatsapp.png" alt="" width="128" height="128"></div>
+            <div>
+              <div class="pj-chat__name">{chat.contact}</div>
+              <div class="pj-chat__sub">{chat.presence}</div>
+            </div>
+          </header>
+          <div class="pj-chat__body">
+            <div class="pj-msg pj-msg--out" data-at="400">{chat.opening}
+              <span class="pj-msg__meta">10:31 <svg viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L12 1.5M7 9.5l1 0L15.5 1.5"/></svg></span></div>
+            <div class="pj-typing" data-at="900" data-until="1600"><i></i><i></i><i></i></div>
+            <div class="pj-msg pj-msg--in" data-at="1600">{chat.welcome}
+              <span class="pj-msg__meta">10:31</span></div>
+            <div class="pj-msg pj-msg--in pj-opts" data-at="2200">
+              <span class="pj-opts__txt">{chat.menuPrompt}<span class="pj-msg__meta">10:31</span></span>
+              <span class="pj-opt"><svg viewBox="0 0 22 22"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg>{chat.menuOptions[0]}<i class="pj-tap" data-at="3500" data-until="4050"></i></span>
+              <span class="pj-opt"><svg viewBox="0 0 22 22"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg>{chat.menuOptions[1]}</span>
+              <span class="pj-opt"><svg viewBox="0 0 22 22"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v2"/></svg>{chat.menuOptions[2]}</span>
+            </div>
+            <div class="pj-msg pj-msg--out" data-at="3950">
+              <span class="pj-quote"><b>{chat.contact}</b><span>{chat.menuPrompt}</span></span>{chat.menuOptions[0]}
+              <span class="pj-msg__meta">10:31 <svg viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L12 1.5M7 9.5l1 0L15.5 1.5"/></svg></span></div>
+            <div class="pj-typing" data-at="4500" data-until="5300"><i></i><i></i><i></i></div>
+            <div class="pj-msg pj-msg--in" data-at="5300">{chat.dataRequest}
+              <ul class="pj-list">{chat.dataFields.map((f) => <li>{f}</li>)}</ul>
+              <span class="pj-msg__meta">10:32</span></div>
+            <!-- datos de muestra, no son de un cliente real -->
+            <div class="pj-msg pj-msg--out" data-at="6600">{chat.sampleReply.map((line) => <span>{line}</span>)}
+              <span class="pj-msg__meta">10:32 <svg viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L12 1.5M7 9.5l1 0L15.5 1.5"/></svg></span></div>
+            <div class="pj-typing" data-at="7200" data-until="7900"><i></i><i></i><i></i></div>
+            <div class="pj-msg pj-msg--in" data-at="7900">{chat.locationRequest}
+              <span class="pj-msg__meta">10:32</span></div>
+            <div class="pj-msg pj-msg--out pj-loc" data-at="8900">
+              <svg class="pj-loc__map" viewBox="0 0 160 84"><rect width="160" height="84" fill="#E7EEF5"/><path d="M0 30h160M0 62h160M44 0v84M112 0v84" stroke="#fff" stroke-width="7"/><rect x="52" y="37" width="52" height="18" rx="3" fill="#CBD9E6"/><circle cx="80" cy="40" r="16" fill="#0E62AC" opacity=".18"/><path d="M80 22c-7 0-12 5.2-12 11.8C68 42.5 80 54 80 54s12-11.5 12-20.200C92 27.2 87 22 80 22z" fill="#0E62AC"/><circle cx="80" cy="34" r="4.5" fill="#fff"/></svg>
+              <span class="pj-loc__txt">{chat.locationLabel}</span>
+              <span class="pj-msg__meta">10:33 <svg viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L12 1.5M7 9.5l1 0L15.5 1.5"/></svg></span></div>
+            <div class="pj-typing" data-at="9500" data-until="10300"><i></i><i></i><i></i></div>
+            <div class="pj-msg pj-msg--in" data-at="10300">{chat.confirmation}
+              <span class="pj-link">{chat.trackingLink} ›<i class="pj-tap" data-at="11400" data-until="11950"></i></span>
+              <span class="pj-msg__meta">10:33</span></div>
+          </div>
+          <div class="pj-chat__bar">
+            <div class="pj-chat__input">{chat.inputPlaceholder}</div>
+            <div class="pj-chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1" width="5" height="9" rx="2.5"/><path d="M3 7.500a5 5 0 0 0 10 0h-1.300a3.7 3.7 0 0 1-7.4 0zM7.3 12.500h1.400V15H7.300z"/></svg></div>
+          </div>
+        </section>
+
+        <!-- ===== Escena 4 · Seguimiento en vivo ===== -->
+        <section class="pj-screen pj-track" data-dur="8000" data-tab="1" data-status="dark" data-clock='[[0,"10:33"]]'>
+          <header class="pj-apphead">
+            <span class="pj-logo has-img" data-pj-logo><img src="/images/logo-intelasist-344.png" alt="" width="344" height="52"></span>
+            <span class="pj-apphead__title">{track.title}</span>
+          </header>
+          <div class="pj-map">
+            <svg viewBox="0 0 280 440" preserveAspectRatio="xMidYMid slice">
+              <rect width="280" height="440" fill="#E7EEF5"/>
+              <!-- cámara: el JS mueve y escala este grupo; todo lo de adentro está en coordenadas del "mundo" -->
+              <g data-pj-cam>
+                <!-- Calles reales de Ciudad de Panamá (Obarrio / El Cangrejo), datos © OpenStreetMap. Coordenadas en "mundo": 1 unidad = 2 m, origen en la oficina de Intelasist -->
+                <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke-width="7" d="M-141 808L-157 818M-157 130L-154 128L-149 129L-144 131L-91 162M-115 257L-132 248L-134 243L-125 222L-91 162M358 327L-14 554M-164 533L216 303L319 241M227 184L220 193L170 222L-70 368M-50 306L54 125M-94 282L-50 306M192 537L-1 220M-170 418L-88 487M-139 517L-216 453M33 633L-64 472M-25 262L59 398L107 480L155 559M-147 623L-176 628M-98 -39L-130 5M-79 590L-115 585L-120 586L-124 589L-147 623M-51 735L-16 729L-10 729L-4 731L5 736L51 779M-14 554L-79 590M25 812L-13 779L-54 741M-13 779L-36 833M-145 740L-101 809M-42 836L-80 769L-80 766L-59 738M-115 659L-68 629M-115 659L-113 666L-111 711L-108 718M-145 740L-158 716M-115 659L-156 684M-147 623L-115 659M-70 368L-22 447L73 609M-41 79L7 -4M-40 678L-68 629L-75 595L-79 590M-50 306L-30 343L18 423M-57 733L-77 699M-91 162L-41 192M-91 162L-43 83M-158 52L-144 66L-128 87L-124 91L-119 93L-114 93L-106 89L-86 57M-43 83L-41 79M-64 472L-92 426M-157 546L-124 582M-80 766L-93 763M-115 585L-121 584L-124 582M-124 582L-124 589M-1 220L-36 199L-41 192M-20 -152L-50 -105L-98 -39M-98 -39L-92 -35L-65 -8L-61 -7L-55 -7L-50 -9L-45 -13L21 -124M-159 -82L-154 -91L-59 -186M-158 -158L-100 -215M16 -144L-25 -161M56 -10L22 -28L-15 -51M-164 -71L-115 -49L-98 -39M-59 -186L-48 -175L-37 -167L-25 -161M-23 -50L-18 -52L-15 -51M-15 -51L-17 -59M-101 -34L-97 -36L-92 -35M-25 -161L-22 -157L-20 -152M-11 -155L-16 -155L-20 -152M502 103L478 2M29 171L92 193M267 489L219 411L124 250L94 201L92 193M170 222L216 303L309 460M353 435L307 357M393 21L371 -62L367 -67L363 -70L342 -79M457 116L364 139M506 302L491 249M393 21L430 13M219 758L212 779L208 785L203 789L197 791L188 790L180 786L176 781M167 766L160 754M95 139L117 104L144 41M456 111L502 103M299 542L308 558L318 572L325 578L338 588M289 523L299 542M176 781L167 766M94 737L80 745L77 748L72 755L67 763L51 779L38 795L25 812M499 685L464 734L453 754L445 767M44 828L25 812M505 765L490 778L479 791M357 255L450 233M24 179L83 275L228 515M319 -59L341 -35L346 -28L349 -21L350 -13L348 4L332 118L326 171M297 113L312 14L313 9L326 -8M276 61L248 55M435 178L352 200M229 78L241 56L248 55M407 74L356 87L336 85M310 22L363 27L393 21M332 118L283 111L276 109L249 67L248 55M239 113L226 151L214 180M265 148L252 193M168 165L195 103M115 583L174 679L190 709M281 264L268 243L242 235M92 193L159 216L164 218L170 222M72 828L117 779M117 779L160 754M479 791L472 805M357 441L377 471M472 805L460 834M25 812L5 858M65 505L18 423M160 754L73 609M286 573L305 586L318 572M322 609L367 549M338 505L339 507M248 55L257 15L256 0M420 125L464 287L471 296M430 13L478 2M114 146L110 141L104 137L101 129M338 588L368 611M315 466L338 505M192 537L223 589M453 754L464 759L486 774L476 786M267 489L289 523M228 515L254 557M339 507L341 524L344 528L348 532L363 542L367 549M460 815L445 807L437 793M407 74L393 21M396 -119L491 249M417 817L430 806M243 156L189 138M420 125L407 74M307 357L259 277M319 473L324 470M474 749L489 736L491 736L502 748L502 752L493 768L486 774M493 768L516 753M484 -189L494 -149M486 -146L516 -6M402 -163L410 -166L438 -171L445 -171L468 -168L488 -172M493 -113L539 -123M102 -70L150 -57M21 -124L22 -131L22 -134L21 -138L16 -144M160 -55L179 -61L217 -77L236 -90L246 -98L251 -106L257 -123L268 -157L268 -160L266 -164L256 -173L254 -176M150 -57L160 -55M70 -2L56 -10M243 -86L246 -54L256 0M261 -134L315 -130L322 -124L352 -89M201 -193L159 -172M185 -136L179 -61M204 -124L217 -124L217 -77M415 -210L402 -163L398 -156L391 -141L388 -139L362 -126M29 -191L30 -169M22 -28L58 -86M251 -23L230 -19L211 -12M21 -124L25 -130L28 -137L30 -147L30 -152M30 -163L30 -152M30 -169L30 -163M30 -152L27 -147L22 -144L16 -144M243 -181L254 -176L274 -180M478 2L447 -135M478 2L516 -6M31 -135L47 -125M28 -137L31 -135M243 -86L246 -98M261 -169L261 -173L263 -177M243 -86L236 -90M7 -4L22 -28"/>
+                  <path stroke-width="13" d="M-107 311L-169 279M7 109L-4 104L-34 86M-176 759L-110 850M-176 759L-145 740L33 633M-34 86L-41 79L-64 66L-84 52L-93 43L-113 19L-130 5L-152 -9L-162 -14M-158 -6L-145 1L-130 11L-115 25L-95 48L-86 57M-86 57L-77 63L-43 83M-120 311L-117 310L-116 308L-117 306M-155 292L-119 311L-110 317M-138 6L-133 7L-130 5M-43 83L-34 86M-110 317L-124 356L-132 371L-139 380L-157 399M-107 311L-110 317M7 109L-94 282L-107 311M278 709L292 708L317 716L378 749M436 780L453 789L471 796L491 802L509 806M259 819L254 808L236 783L232 773M439 777L380 746M501 799L474 792L439 777M209 649L216 661M133 804L117 779M252 777L255 770L292 719L384 600M277 704L264 707L252 713L242 721L233 731M219 758L221 771L234 815M251 698L273 697L278 699L282 703L283 708L283 714L269 733M143 821L139 814M228 774L245 836M248 770L245 775L241 785L237 818M248 770L243 791L243 801L243 809L248 828M378 749L436 780M256 819L254 811L252 777M232 773L231 765L233 748L239 733L250 720M139 814L133 804M179 44L169 46L161 46M444 504L438 500L432 489M161 46L150 44L144 41M418 455L400 416M70 -2L7 109M84 6L77 -4L78 -16M233 731L228 736L224 743L219 758M455 524L532 571M216 661L233 689L240 695L251 698M459 327L469 302M144 41L84 6M84 6L70 -2M95 139L54 125M432 489L422 467M457 493L452 500L448 503M476 341L473 351L473 359L486 435M457 493L451 496L445 497L439 495L432 489M459 327L468 322L471 322L473 323L475 327L476 341M445 361L451 346M451 346L459 327M499 541L460 518M422 467L418 455M117 779L94 737L33 633M379 598L313 684L289 717M384 600L401 579L418 555M486 435L489 440L490 450L488 461L486 465L474 480M269 733L263 749M380 746L319 712L293 704L277 704M441 527L446 521M438 525L431 534M457 501L452 508M460 504L466 496M486 435L486 450L484 459L481 465L457 493M460 511L493 470L498 460M499 449L496 444M426 532L403 561L379 598M384 600L392 594L401 586L416 565L437 540M54 125L7 109M256 0L228 21L204 33L179 44M289 717L263 749L248 770M431 498L437 511M418 468L431 498M431 498L434 509L434 514L428 529M414 457L418 468M437 540L448 526M233 731L230 739L227 756L227 763L228 774M250 720L260 714L278 709M397 418L414 457M395 413L397 418M376 367L315 232L307 219L302 215L288 205L278 201L214 180L95 139M400 416L398 411M284 479L295 478L388 423L391 422L395 423L401 426M398 411L400 407L422 388L430 379L442 359M442 359L448 345M448 345L456 327L461 321M284 479L291 471L309 460L388 414L395 413M284 479L364 434L411 404L419 398L433 382L439 373L445 361M73 609L228 515L267 489M404 425L406 415L425 399L433 391L444 375L450 363M456 349L461 336L461 331L459 327M450 363L456 349M455 510L460 504M452 508L443 519M443 519L438 525M446 521L455 510M415 553L399 577L389 589L379 598M418 555L434 536M476 483L491 465L496 456L496 451L496 444L482 371L480 351L481 345L486 336L508 312M474 480L463 494M267 489L284 479M155 559L209 649M269 733L263 740L255 746L252 746L247 745L244 741L243 736L250 720M437 517L426 532M437 540L447 532L452 530L459 529L468 532M252 826L247 802L247 792L252 777M502 306L482 329L476 341M398 411L380 371L376 367M376 367L378 377L395 413M45 654L41 638L41 628M466 496L476 483M463 494L457 501M431 534L415 553M434 536L441 527M475 286L485 261L501 231M469 302L475 286M33 633L73 609M110 -103L102 -70M74 -178L81 -157L99 -121M114 -125L109 -121L99 -121M93 -44L78 -16M78 -16L70 -2M512 -154L494 -149M102 -70L97 -52L93 -44M77 -13L67 -9L56 -10M114 -125L110 -103M99 -121L107 -107L110 -103M114 -125L125 -184M342 -79L319 -59L256 0M494 -149L447 -135L396 -119L381 -111L367 -102L342 -79"/>
+                </g>
+                <g data-pj-pin="174 548"><text class="pj-street" transform="rotate(-31)" text-anchor="middle" y="3">Calle 50</text></g><g data-pj-pin="427 478"><text class="pj-street" transform="rotate(66)" text-anchor="middle" y="3">Vía Brasil</text></g><g data-pj-pin="86 -30"><text class="pj-street" transform="rotate(-62)" text-anchor="middle" y="3">Vía España</text></g><g data-pj-pin="39 410"><text class="pj-street" transform="rotate(-31)" text-anchor="middle" y="3">Av. Samuel Lewis</text></g><g data-pj-pin="-55 76"><text class="pj-street" transform="rotate(30)" text-anchor="middle" y="3">Av. Ramón Arias</text></g><g data-pj-pin="411 559"><text class="pj-street" transform="rotate(-54)" text-anchor="middle" y="3">Av. Israel</text></g>
+                <!-- ruta del proveedor: Calle 50 → Calle 61 Este → Av. Samuel Lewis → Vía Brasil → Av. Ramón Arias → destino -->
+                <path class="pj-route" data-pj-route pathLength="1" d="M308.7 460.0L352.8 435.0L307.4 357.3L259.1 277.0L319.3 241.4L312.3 226.9L307.1 219.3L301.6 214.6L287.8 205.4L278.3 201.3L213.7 180.3L77.2 132.9L6.6 109.1L-4.0 104.1L-33.6 86.4L-40.6 79.0L7.3 -4.0" fill="none" stroke="#163E64" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="pj-route" data-pj-done pathLength="1" d="M308.7 460.0L352.8 435.0L307.4 357.3L259.1 277.0L319.3 241.4L312.3 226.9L307.1 219.3L301.6 214.6L287.8 205.4L278.3 201.3L213.7 180.3L77.2 132.9L6.6 109.1L-4.0 104.1L-33.6 86.4L-40.6 79.0L7.3 -4.0" fill="none" stroke="#A9BDD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- destino: el cliente. data-pj-pin = posición en el mundo; el JS le da la escala inversa para que no cambie de tamaño -->
+                <g data-pj-pin="7.3 -4.0">
+                  <circle class="pj-pulse" r="20" fill="#0E62AC" opacity=".5"/>
+                  <circle r="9.5" fill="#163E64" stroke="#fff" stroke-width="3"/>
+                  <rect x="-3" y="-3" width="6" height="6" fill="#fff"/>
+                  <g transform="translate(0 -27)">
+                    <path d="M-23 -10h46a10 10 0 0 1 0 20H5l-5 6-5-6h-18a10 10 0 0 1 0-20z" fill="#163E64"/>
+                    <text class="pj-pill" data-pj-eta-pill text-anchor="middle" y="3.4">{track.etaMinutes} min</text>
+                  </g>
+                </g>
+                <!-- grúa en movimiento, vista desde arriba (cabina adelante, plataforma con pluma atrás); el JS la traslada, la gira según la calle y le da la escala inversa -->
+                <g data-pj-unit transform="translate(308.7 460.0)">
+                  <rect x="-9.5" y="-17.5" width="19" height="35" rx="5" fill="#fff"/>
+                  <rect x="-7.5" y="-2.5" width="15" height="18" rx="2" fill="#E7EEF5" stroke="#163E64" stroke-width="1.6"/>
+                  <path d="M0 -1V10.5M-4 10.5H4" fill="none" stroke="#163E64" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cy="13" r="1.4" fill="none" stroke="#163E64" stroke-width="1.2"/>
+                  <rect x="-7.5" y="-15.5" width="15" height="12.5" rx="3.5" fill="#163E64"/>
+                  <rect x="-5.5" y="-12.5" width="11" height="4" rx="1.5" fill="#CBD9E6"/>
+                  <rect x="-5" y="-6.8" width="10" height="2" rx="1" fill="#0E62AC" stroke="#fff" stroke-width=".6"/>
+                </g>
+              </g>
+            </svg>
+            <span class="pj-osm">© OpenStreetMap</span>
+            <div class="pj-sheet" data-at="600">
+              <i class="pj-sheet__grab"></i>
+              <div class="pj-sheet__head"><span data-pj-headline>{track.headline}</span> <b data-pj-eta>{track.etaMinutes} min</b></div>
+              <div class="pj-prov">
+                <div class="pj-prov__ico"><svg viewBox="0 0 24 24"><path d="M1.5 13.8h11.7V9.2a1.2 1.2 0 0 1 1.200-1.2h3.3a1.2 1.2 0 0 1 1 .5l3.1 4.2a1.2 1.2 0 0 1 .2.7V17.3h-20.500z"/><path d="M15 9.6h2.3l2.3 3.1H15z" fill="#E7EEF5"/><path d="M11.8 13.8 3.6 5.6M7.6 13.8V9.6" fill="none" stroke="#163E64" stroke-width="2" stroke-linecap="round"/><path d="M3.6 5.6v4.2a1.3 1.3 0 1 0 1.3 1.3" fill="none" stroke="#163E64" stroke-width="1.1" stroke-linecap="round"/><g stroke="#E7EEF5" stroke-width="1.4"><circle cx="6.3" cy="17.6" r="2.7"/><circle cx="17.3" cy="17.6" r="2.7"/></g></svg></div>
+                <div>
+                  <div class="pj-prov__name">{track.provider}</div>
+                  <div class="pj-prov__sub" data-pj-status>{track.unit} · {track.onTheWay}</div>
+                </div>
+              </div>
+              <ol class="pj-steps">
+                <li data-done-at="600">{track.steps[0]}</li>
+                <li data-done-at="1500">{track.steps[1]}</li>
+                <li data-done-at="7000">{track.steps[2]}</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Escena 5 · Encuesta ===== -->
+        <section class="pj-screen pj-survey" data-dur="6700" data-tab="2" data-status="dark" data-clock='[[0,"11:20"]]'>
+          <header class="pj-apphead">
+            <span class="pj-logo has-img" data-pj-logo><img src="/images/logo-intelasist-344.png" alt="" width="344" height="52"></span>
+            <span class="pj-apphead__title">{survey.title}</span>
+          </header>
+          <div class="pj-survey__body">
+            <p class="pj-survey__title">{survey.heading}</p>
+            <p class="pj-survey__lead">{survey.lead}</p>
+
+            <div class="pj-q">
+              <div class="pj-q__ico"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg></div>
+              <div><div class="pj-q__txt">{survey.questions[0]}</div><div class="pj-stars" data-stars-at="600"></div></div>
+            </div>
+            <div class="pj-q">
+              <div class="pj-q__ico"><svg viewBox="0 0 24 24"><path d="M1.5 13.8h11.7V9.2a1.2 1.2 0 0 1 1.200-1.2h3.3a1.2 1.2 0 0 1 1 .5l3.1 4.2a1.2 1.2 0 0 1 .2.7V17.3h-20.500z"/><path d="M15 9.6h2.3l2.3 3.1H15z" fill="#E7EEF5"/><path d="M11.8 13.8 3.6 5.6M7.6 13.8V9.6" fill="none" stroke="#163E64" stroke-width="2" stroke-linecap="round"/><path d="M3.6 5.6v4.2a1.3 1.3 0 1 0 1.3 1.3" fill="none" stroke="#163E64" stroke-width="1.1" stroke-linecap="round"/><g stroke="#E7EEF5" stroke-width="1.4"><circle cx="6.3" cy="17.6" r="2.7"/><circle cx="17.3" cy="17.6" r="2.7"/></g></svg></div>
+              <div><div class="pj-q__txt">{survey.questions[1]}</div><div class="pj-stars" data-stars-at="1400"></div></div>
+            </div>
+            <div class="pj-q">
+              <div class="pj-q__ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.7 4.7 0 0 1 8-3.300A4.7 4.7 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></div>
+              <div><div class="pj-q__txt">{survey.questions[2]}</div><div class="pj-stars" data-stars-at="2200"></div></div>
+            </div>
+
+            <div class="pj-comment" data-placeholder={survey.commentPlaceholder} data-type-at="3000" data-type-dur="1000" data-text={survey.sampleComment}></div>
+            <div class="pj-send" data-press-at="4200">{survey.send}</div>
+
+            <div class="pj-thanks" data-at="4600">
+              <div class="pj-thanks__ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg></div>
+              <b>{survey.thanks}</b>
+              <span>{survey.done}</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="pj-home"></div>
+      </div>
+    </div>
+
+    <div class="pj-ctrls">
+    <div class="pj-tabs">
+      <button class="pj-tab" type="button" data-pj-tab="0"><span class="pj-tab__n">1</span> <span class="pj-tab__t">{pj.steps[0].title}</span> <span class="pj-tab__d">{pj.steps[0].text}</span><i class="pj-tab__bar"></i></button>
+      <button class="pj-tab" type="button" data-pj-tab="1"><span class="pj-tab__n">2</span> <span class="pj-tab__t">{pj.steps[1].title}</span> <span class="pj-tab__d">{pj.steps[1].text}</span><i class="pj-tab__bar"></i></button>
+      <button class="pj-tab" type="button" data-pj-tab="2"><span class="pj-tab__n">3</span> <span class="pj-tab__t">{pj.steps[2].title}</span> <span class="pj-tab__d">{pj.steps[2].text}</span><i class="pj-tab__bar"></i></button>
+    </div>
+    <button class="pj-ctl" type="button" data-pj-toggle data-paused="false">
+      <svg data-ico="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg>
+      <svg data-ico="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1L3.9.7a.6.6 0 0 0-.9.5z"/></svg>
+      <span data-pj-toggle-label>{pj.controls.pause}</span>
+    </button>
+    </div>
+  </div>
+
+<style is:global>
+  /* ====================== COMPONENTE: .pj (phone journey) ====================== */
+  .pj{--pj-w:clamp(220px,62vw,260px);width:100%;max-width:340px;margin-inline:auto;display:flex;flex-direction:column;align-items:center;gap:18px;font-family:var(--font-sans)}
+  /* sin JavaScript: se ve el chat completo, fijo, y se ocultan los controles */
+  .pj:not(.is-ready) .pj-screen[data-poster]{transform:none}
+  .pj:not(.is-ready) .pj-screen[data-poster] [data-at]:not([data-until]){display:flex}
+  .pj:not(.is-ready) .pj-ctrls{display:none}
+
+  /* --- Teléfono: todo dentro se mide en em (1em = ancho/28) para que escale parejo --- */
+  .pj-phone{font-size:calc(var(--pj-w) / 28);width:28em;height:57em;flex:none;position:relative;border-radius:4.4em;
+    background:#0B1F3A;padding:.9em;box-shadow:0 0 0 .2em rgba(255,255,255,.9),0 3em 6em -2em rgba(0,0,0,.55)}
+  .pj-screenbox{position:relative;width:100%;height:100%;border-radius:3.6em;overflow:hidden;background:#fff}
+  .pj-notch{position:absolute;z-index:6;top:1em;left:50%;width:8em;height:2.2em;margin-left:-4em;border-radius:1.1em;background:#0B1F3A}
+  .pj-home{position:absolute;z-index:6;bottom:.7em;left:50%;width:9em;height:.4em;margin-left:-4.5em;border-radius:.2em;background:rgba(0,0,0,.28)}
+  .pj-status{position:absolute;z-index:5;top:0;left:0;right:0;height:4em;padding:1.35em 2.2em 0;display:flex;justify-content:space-between;
+    font:700 1.15em/1 var(--font-display);color:var(--pj-status,#fff);transition:color .4s}
+  .pj-status svg{height:1em;width:auto;fill:currentColor}
+  .pj[data-status="dark"] .pj-status{--pj-status:var(--brand-navy)}
+
+  .pj-screen{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform:translateX(100%)}
+  .pj-screen.is-active{transform:none}
+  .pj-screen.is-prev{transform:translateX(-100%)}
+  .pj.is-wrapping .pj-screen{transition:none}
+  .pj.is-paused :is(.pj-caret,.pj-rays,.pj-star,.pj-typing i,.pj-pulse){animation-play-state:paused}   /* «Pausar» detiene también el movimiento continuo (WCAG 2.2.2) */
+
+  /* elementos con tiempo: ocultos hasta que el reloj llega a data-at */
+  .pj [data-at]{display:none}
+  .pj [data-at].on{display:flex;animation:pj-pop .35s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes pj-pop{from{opacity:0;transform:translateY(.8em) scale(.97)}to{opacity:1;transform:none}}
+
+  /* --- marcador de logo en marca blanca --- */
+  .pj-logo{display:inline-flex;align-items:center;justify-content:center;border:.12em dashed currentColor;border-radius:.6em;
+    padding:.45em .9em;font:800 1em/1 var(--font-display);letter-spacing:.12em;opacity:.8;white-space:nowrap}
+  .pj-logo img{display:block;height:2em;width:auto}
+  .pj-logo.has-img{border:0;padding:0;opacity:1}
+
+  /* ---------- Escena 1 · Apertura con texto que se escribe ---------- */
+  .pj-intro{background:var(--brand-blue);color:#fff;align-items:center;text-align:center;padding:16em 2em 0;transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .7s}
+  .pj-intro[data-phrase="1"]{background:var(--brand-blue-600)}
+  .pj-intro[data-phrase="2"]{background:#0B1F3A}
+  .pj-intro[data-phrase="3"]{background:var(--brand-navy)}
+  /* saludos: una sola línea, grandes; la frase final baja de tamaño y sí parte en varias líneas */
+  .pj-intro__txt{width:100%;font:800 2.65em/1.1 var(--font-display);letter-spacing:-.01em;white-space:nowrap}
+  .pj-intro[data-phrase="3"] .pj-intro__txt{font-size:2.45em;line-height:1.2;white-space:normal}
+  .pj-caret{display:inline-block;width:.09em;height:.9em;margin-left:.08em;background:currentColor;vertical-align:-.08em;animation:pj-blink 1s steps(1) infinite}
+  @keyframes pj-blink{50%{opacity:0}}
+  /* emblema centrado sobre el texto: sol con rayos → sol poniéndose → luna con estrellas → se recoge en la frase final */
+  .pj-sky{position:relative;flex:none;width:9.5em;height:9.5em;margin-bottom:1.6em;transition:height .5s cubic-bezier(.2,.7,.2,1)}
+  .pj-sky svg{position:absolute;left:0;top:0;width:9.5em;height:9.5em;opacity:0;transform:translateY(1.2em) scale(.8);transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .pj-intro[data-phrase="0"] .pj-sky__0,.pj-intro[data-phrase="1"] .pj-sky__1,.pj-intro[data-phrase="2"] .pj-sky__2{opacity:1;transform:none}
+  .pj-intro[data-phrase="3"] .pj-sky{height:1em}
+  .pj-rays{transform-origin:32px 32px;animation:pj-spin 16s linear infinite}
+  @keyframes pj-spin{to{transform:rotate(360deg)}}
+  .pj-star{transform-box:fill-box;transform-origin:center;animation:pj-twinkle 1.8s ease-in-out infinite}
+  .pj-star:nth-of-type(3){animation-delay:.6s}.pj-star:nth-of-type(4){animation-delay:1.1s}
+  @keyframes pj-twinkle{0%,100%{opacity:1;transform:none}50%{opacity:.35;transform:scale(.6)}}
+
+  /* ---------- Escena 2 · Canal y número ---------- */
+  .pj-splash{background:#008069;color:#fff;align-items:center;justify-content:center;gap:1.5em;text-align:center}
+  .pj .pj-splash [data-at]{display:flex;visibility:hidden}
+  .pj .pj-splash [data-at].on{visibility:visible}
+  .pj-splash__ico{width:10em;height:10em;border-radius:50%;background:#fff;align-items:center;justify-content:center;box-shadow:0 1em 2.4em rgba(0,0,0,.18)}
+  .pj-splash__ico svg,.pj-splash__ico img{width:6em;height:6em}
+  .pj-splash__lbl{font:700 1.55em/1.2 var(--font-display);opacity:.92}
+  .pj-splash__num{font:800 4em/1 var(--font-display);letter-spacing:.02em;min-height:1em}
+
+  /* ---------- Escena 3 · Solicitud por chat ---------- */
+  .pj-chat{background:#EFE7DE}
+  .pj-chat__head{flex:none;background:#008069;color:#fff;padding:4.4em 1.2em 1em;display:flex;align-items:center;gap:.9em}
+  .pj-chat__back{width:1em;height:1.7em;flex:none}
+  .pj-chat__avatar{width:3.6em;height:3.6em;border-radius:50%;background:#fff;color:#008069;flex:none;display:grid;place-items:center;overflow:hidden}
+  .pj-chat__avatar img{width:100%;height:100%;object-fit:cover}
+  .pj-chat__name{font:700 1.5em/1.15 var(--font-display)}
+  .pj-chat__sub{font-size:1.1em;opacity:.85}
+  .pj-chat__body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.7em;padding:1em 1em .8em;overflow:hidden;
+    background-image:radial-gradient(rgba(0,0,0,.045) .12em,transparent .13em);background-size:1.6em 1.6em}
+  .pj-msg{max-width:82%;padding:.7em .9em .5em;border-radius:1.1em;font-size:1.25em;line-height:1.3;color:#111B21;box-shadow:0 .08em .12em rgba(0,0,0,.14);flex-direction:column}
+  .pj-msg--in{align-self:flex-start;background:#fff;border-top-left-radius:.2em}
+  .pj-msg--out{align-self:flex-end;background:#D9FDD3;border-top-right-radius:.2em}
+  .pj-msg__meta{align-self:flex-end;font-size:.72em;color:#667781;margin-top:.15em;display:flex;gap:.3em;align-items:center}
+  .pj-msg__meta svg{width:1.4em;height:.9em;stroke:#53BDEB;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .pj-opts{padding:0;width:82%}
+  .pj-opts__txt{display:flex;flex-direction:column;padding:.7em .9em .5em}
+  .pj-opt{position:relative;display:flex;align-items:center;justify-content:center;gap:.5em;padding:.7em;border-top:.08em solid #E3E8EB;color:#027EB5;font-size:.98em}
+  .pj-opt svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .pj-quote{display:flex;flex-direction:column;gap:.1em;margin-bottom:.4em;padding:.4em .7em;border-left:.3em solid #06CF9C;border-radius:.5em;background:rgba(0,0,0,.06);font-size:.88em}
+  .pj-quote b{color:#008069}
+  .pj-quote span{color:#667781}
+  .pj-msg .pj-list{margin:.35em 0 .1em;padding-left:1.3em;list-style:disc}
+  .pj-loc{padding:.3em;width:74%}
+  .pj-loc svg.pj-loc__map{display:block;width:100%;height:auto;border-radius:.8em}
+  .pj-loc__txt{padding:.45em .5em 0;font-weight:700}
+  .pj-loc .pj-msg__meta{padding:0 .5em .2em}
+  .pj-link{position:relative;margin-top:.5em;display:flex;align-items:center;justify-content:center;gap:.4em;padding:.6em .8em;border-radius:.8em;
+    background:#F0F7F5;color:#008069;font-weight:700;font-size:.95em}
+  .pj-tap{position:absolute;left:50%;top:50%;width:3em;height:3em;margin:-1.5em;border-radius:50%;background:rgba(0,128,105,.3)}
+  .pj-tap.on{display:block!important;animation:pj-tap .5s ease-out both!important}
+  @keyframes pj-tap{from{transform:scale(.2);opacity:1}to{transform:scale(2.6);opacity:0}}
+  .pj-typing{align-self:flex-start;background:#fff;border-radius:1.1em;border-top-left-radius:.2em;padding:.9em 1em;gap:.35em;box-shadow:0 .08em .12em rgba(0,0,0,.14)}
+  .pj-typing i{width:.6em;height:.6em;border-radius:50%;background:#8696A0;animation:pj-dot 1s infinite}
+  .pj-typing i:nth-child(2){animation-delay:.15s}.pj-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes pj-dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-.25em)}}
+  .pj-chat__bar{flex:none;display:flex;gap:.6em;padding:.2em .8em 2em;align-items:center}
+  .pj-chat__input{flex:1;background:#fff;border-radius:2em;padding:.85em 1.3em;font-size:1.2em;color:#8696A0}
+  .pj-chat__mic{width:3.6em;height:3.6em;border-radius:50%;background:#008069;display:grid;place-items:center;flex:none}
+  .pj-chat__mic svg{width:1.6em;height:1.6em;fill:#fff}
+
+  /* ---------- Escena 4 · Seguimiento ---------- */
+  .pj-track{background:var(--tint-100)}
+  .pj-apphead{flex:none;position:relative;z-index:2;background:#fff;color:var(--brand-navy);padding:4.4em 1.4em 1em;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 .1em .6em rgba(16,50,82,.12)}
+  .pj-apphead__title{font:700 1.15em/1 var(--font-display);color:var(--muted)}
+  .pj-map{flex:1;min-height:0;position:relative}
+  .pj-map>svg{position:absolute;inset:0;width:100%;height:100%}
+  .pj-route{stroke-dasharray:1;stroke-dashoffset:1}
+  .pj-pulse{transform-box:fill-box;transform-origin:center;animation:pj-pulse 1.6s ease-out infinite}
+  @keyframes pj-pulse{from{transform:scale(.4);opacity:.7}to{transform:scale(1.6);opacity:0}}
+  .pj-sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-radius:2em 2em 0 0;padding:1.4em 1.6em 2.6em;flex-direction:column;gap:1.1em;
+    box-shadow:0 -.4em 1.6em rgba(16,50,82,.16)}
+  .pj .pj-sheet.on{animation-name:pj-sheet}
+  @keyframes pj-sheet{from{transform:translateY(100%)}to{transform:none}}
+  .pj-prov{display:flex;align-items:center;gap:1em}
+  .pj-prov__ico{width:4em;height:4em;border-radius:50%;background:var(--tint-100);display:grid;place-items:center;flex:none}
+  .pj-prov__ico svg{width:2.8em;height:2.8em;fill:var(--brand-navy)}
+  .pj-prov__name{font:700 1.35em/1.2 var(--font-display);color:var(--brand-navy)}
+  .pj-prov__sub{font-size:1.1em;color:var(--muted)}
+  .pj-sheet__grab{align-self:center;width:4em;height:.45em;border-radius:1em;background:var(--tint-200);margin:-.4em 0 -.2em}
+  .pj-sheet__head{font:800 1.5em/1.15 var(--font-display);color:var(--brand-navy);white-space:nowrap}
+  .pj-sheet__head b{color:var(--brand-blue)}
+  .pj-street{font:700 8px var(--font-display);fill:#7C8EA1;stroke:var(--tint-100);stroke-width:2.6px;paint-order:stroke;letter-spacing:.02em}
+  .pj-pill{font:800 9.5px var(--font-display);fill:#fff}
+  .pj-osm{position:absolute;z-index:2;top:.5em;right:.6em;font-size:.8em;line-height:1;color:var(--muted);background:rgba(255,255,255,.75);padding:.3em .5em;border-radius:.4em}
+  .pj-steps{display:flex;align-items:flex-start}
+  .pj-steps li{flex:1;list-style:none;text-align:center;font-size:1em;color:var(--muted);position:relative;padding-top:1.6em}
+  .pj-steps{margin:0;padding:0}
+  .pj-steps li::before{content:"";position:absolute;top:0;left:50%;width:1em;height:1em;margin-left:-.5em;border-radius:50%;background:var(--tint-200);z-index:1;transition:background .3s}
+  .pj-steps li+li::after{content:"";position:absolute;top:.4em;right:50%;width:100%;height:.2em;background:var(--tint-200);transition:background .3s}
+  .pj-steps li.done{color:var(--brand-navy);font-weight:700}
+  .pj-steps li.done::before,.pj-steps li.done::after{background:var(--brand-blue)}
+
+  /* ---------- Escena 5 · Encuesta ---------- */
+  .pj-survey{background:#fff}
+  .pj-survey__body{flex:1;min-height:0;padding:1.6em 1.6em 2.6em;display:flex;flex-direction:column;gap:1.2em;position:relative}
+  .pj-survey__title{font:800 1.7em/1.15 var(--font-display);color:var(--brand-navy);margin:0}
+  .pj-survey__lead{font-size:1.15em;color:var(--muted);margin:-.6em 0 0}
+  .pj-q{display:flex;align-items:center;gap:1em;padding:.9em 1em;border:.1em solid var(--brand-line);border-radius:1.2em}
+  .pj-q__ico{width:3.2em;height:3.2em;border-radius:50%;background:var(--tint-100);display:grid;place-items:center;flex:none}
+  .pj-q__ico svg{width:2.1em;height:2.1em;fill:var(--brand-navy)}
+  .pj-q__txt{font-size:1.1em;line-height:1.25;color:var(--brand-ink);margin-bottom:.35em}
+  .pj-stars{display:flex;gap:.25em}
+  .pj-stars svg{width:1.7em;height:1.7em;fill:var(--tint-200);transition:fill .15s,transform .25s cubic-bezier(.3,1.8,.5,1)}
+  .pj-stars svg.on{fill:var(--brand-blue);transform:scale(1.12)}
+  .pj-comment{border:.1em solid var(--brand-line);border-radius:1.2em;padding:.9em 1em;min-height:5.2em;font-size:1.1em;color:var(--brand-ink)}
+  .pj-comment:empty::before{content:attr(data-placeholder);color:#8A97A6}
+  .pj-send{margin-top:auto;border-radius:99em;background:var(--brand-navy);color:#fff;text-align:center;padding:1em;font:700 1.3em/1 var(--font-display);transition:transform .15s,background .15s}
+  .pj-send.on{transform:scale(.96);background:var(--brand-blue)}
+  .pj-thanks{position:absolute;inset:0;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:1.2em;text-align:center;padding:2em}
+  .pj .pj-thanks.on{animation-name:pj-fade}
+  @keyframes pj-fade{from{opacity:0}to{opacity:1}}
+  .pj-thanks__ok{width:7em;height:7em;border-radius:50%;background:var(--brand-blue);display:grid;place-items:center;animation:pj-ok .5s .1s cubic-bezier(.3,1.8,.5,1) both}
+  .pj-thanks__ok svg{width:3.4em;height:3.4em;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes pj-ok{from{transform:scale(0)}to{transform:none}}
+  .pj-thanks b{font:800 1.8em/1.15 var(--font-display);color:var(--brand-navy)}
+  .pj-thanks span{font-size:1.2em;color:var(--muted)}
+
+  /* ---------- Controles (fuera del teléfono): pasos + pausa ---------- */
+  .pj-tabs{display:flex;gap:8px;margin:0;padding:0;width:100%;max-width:340px}
+  .pj-tab{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:grid;justify-items:center;gap:6px;text-align:center;min-height:44px;
+    padding:10px 4px 12px;border-radius:14px;color:var(--color-text-on-dark-muted);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden;transition:background .3s,color .3s,border-color .3s}
+  .pj-tab:focus-visible,.pj-ctl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .pj-tab__n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--font-display);border:1.5px solid currentColor}
+  .pj-tab__t{font:700 12px/1.2 var(--font-display)}
+  .pj-tab__d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* solo para lectores de pantalla */
+  .pj-tab__bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+  .pj-tab[aria-current="step"]{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+  .pj-tab[aria-current="step"] .pj-tab__n{background:#fff;color:var(--brand-navy);border-color:#fff}
+  .pj-ctrls{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+  /* pausa: obligatoria por WCAG 2.2.2 (contenido que se mueve solo más de 5 s). El nombre accesible cambia Pausar/Reproducir; data-paused solo conmuta el icono */
+  .pj-ctl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;
+    color:var(--color-text-on-dark-muted);font:700 13px/1 var(--font-display)}
+  .pj-ctl:hover{color:#fff}
+  .pj-ctl svg{width:14px;height:14px;fill:currentColor}
+  .pj-ctl [data-ico="play"],.pj-ctl[data-paused="true"] [data-ico="pause"]{display:none}
+  .pj-ctl[data-paused="true"] [data-ico="play"]{display:block}
+  /* El contenedor (en el sitio: .hero__panel con container-type:inline-size) decide el acomodo:
+     angosto = pasos en fila debajo del teléfono; ancho (≥400 px) = pasos en columna al lado. */
+  @container (min-width:0){ .pj{--pj-w:min(250px,86cqw)} }
+  @container (min-width:400px){
+    .pj{flex-direction:row;justify-content:center;gap:20px;max-width:none;--pj-w:230px}
+    .pj-ctrls{width:150px;flex:none;align-items:stretch;gap:10px}
+    .pj-tabs{flex-direction:column;max-width:none}
+    .pj-tab{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;gap:10px;padding:10px 12px}
+    .pj-tab__t{font-size:13.5px}
+    .pj-ctl{justify-content:flex-start;padding:0 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pj-screen{transition:none}
+    .pj [data-at].on,.pj-thanks__ok,.pj-typing i,.pj-pulse,.pj-caret,.pj-rays,.pj-star{animation:none!important}
+    .pj .pj-tap,.pj .pj-tap.on{display:none!important}   /* sin animación, la onda del toque quedaría fija sobre el enlace (gana a .pj-tap.on) */
+  }
+</style>
+
+<script>
+  import '../scripts/phone-journey.js';
+</script>
