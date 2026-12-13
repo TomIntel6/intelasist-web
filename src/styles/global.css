@@ -142,6 +142,20 @@ p, li, dd { text-wrap: pretty; }
 .rise > *:nth-child(4) { animation-delay: 180ms; }
 .rise > *:nth-child(5) { animation-delay: 240ms; }
 
+/* Entrada escalonada de tarjetas al hacer scroll (src/scripts/reveal.js): .reveal-wait oculta solo lo que aún no está en
+   pantalla; .reveal-in reproduce la entrada una vez (16 px hacia arriba + opacidad, 70 ms entre tarjetas). `backwards` mantiene
+   el estado inicial durante el retraso y no deja relleno al terminar, así el hover de la tarjeta sigue funcionando. */
+.reveal-wait { opacity: 0; }
+.reveal-in { animation: reveal 480ms var(--ease) backwards; }
+.reveal-in:nth-child(2) { animation-delay: 70ms; }
+.reveal-in:nth-child(3) { animation-delay: 140ms; }
+.reveal-in:nth-child(4) { animation-delay: 210ms; }
+.reveal-in:nth-child(5) { animation-delay: 280ms; }
+.reveal-in:nth-child(6) { animation-delay: 350ms; }
+.reveal-in:nth-child(n+7) { animation-delay: 420ms; }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .reveal-wait { opacity: 1; } .reveal-in { animation: none; } }
+
 /* ---------- Móvil: contenido centrado al hacer scroll ---------- */
 @media (max-width: 639px) {
   .section-head, .page-hero__copy { text-align: center; margin-inline: auto; }

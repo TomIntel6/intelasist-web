@@ -93,3 +93,12 @@ Instalación del componente `PhoneJourney` (pedido de dirección del 11/12/2026)
 - Corrección sobre el código entregado: el observador de visibilidad leía solo la primera entrada de cada llamada; cuando el navegador agrupaba dos cruces (salir y volver a entrar, p. ej. al cambiar el tamaño de la ventana) el teléfono quedaba detenido. Ahora manda la última entrada; reproducido 0/9 veces tras el cambio (antes 5/5 con el flujo de prueba).
 
 Pendiente: Safari iOS y Chrome Android reales, lector de pantalla y modo de alto contraste.
+
+## Entrada animada de las tarjetas de servicios · 12/12/2026
+
+Propuesta de animación del handoff (Tarea 2) construida sin librerías: entrada escalonada al hacer scroll (16 px, 70 ms entre tarjetas, una sola vez) e icono que sube 2 px y crece un 6 % al pasar el cursor. El contenido de las tarjetas no cambia; los textos de viaje, mascotas y «y más» siguen pendientes de dirección.
+
+- Medido en `/` y `/servicios/` con Chrome headless: las tarjetas pasan de opacidad 0 a 1 con retrasos de 0, 70 y 140 ms; el icono en hover queda en `matrix(1.06, 0, 0, 1.06, 0, -2)`.
+- El script se carga después de la rejilla, así que ésta conserva tres hijos y la regla que centra la tercera tarjeta a 760 px sigue aplicando (720 px de ancho).
+- `prefers-reduced-motion` y sin JavaScript: las tarjetas se muestran de inmediato, sin desplazamiento ni opacidad 0.
+- Lighthouse móvil en `/servicios/`: 100/100/100/100, LCP 0,8 s, CLS 0.

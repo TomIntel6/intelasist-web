@@ -33,8 +33,9 @@ const icons: Record<Service['slug'], string> = {
   @media (min-width: 768px) { .card { align-items: stretch; text-align: left; padding: var(--s-8) var(--s-6); } }
   .card__top { display: flex; align-items: center; justify-content: center; margin-bottom: var(--s-3); }
   @media (min-width: 768px) { .card__top { justify-content: space-between; } }
-  .card__icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--tint-100); color: var(--brand-navy); }
-  .card:hover .card__icon { background: var(--brand-navy); color: #fff; }
+  .card__icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--tint-100); color: var(--brand-navy);
+    transition: transform var(--t-base) var(--ease), background-color var(--t-base) var(--ease), color var(--t-base) var(--ease); }
+  .card:hover .card__icon { background: var(--brand-navy); color: #fff; transform: translateY(-2px) scale(1.06); }
   .card__n { display: none; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.06em; color: var(--color-text-muted); }
   @media (min-width: 768px) { .card__n { display: inline; } }
   .card__title { margin: 0; }

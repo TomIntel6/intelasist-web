@@ -23,9 +23,13 @@ import { services } from '../../content/site';
 
   <section class="section">
     <div class="container">
-      <div class="grid-3">
+      <div class="grid-3" data-reveal>
         {services.map((s, i) => <ServiceCard service={s} index={i} headingLevel="h2" />)}
       </div>
+      <!-- La entrada escalonada va fuera de .grid-3: Astro renderiza el <script> donde se escribe y dentro alteraría :nth-child -->
+      <script>
+        import '../../scripts/reveal.js';
+      </script>
       <p class="muted small" style="margin-top: var(--s-8); max-width: 60ch;">
         El alcance de cada servicio se define en el programa acordado con cada empresa. Intelasist coordina la asistencia; no es una aseguradora ni un prestador médico.
       </p>

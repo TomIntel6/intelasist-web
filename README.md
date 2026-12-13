@@ -1,6 +1,6 @@
 # Intelasist · Sitio corporativo
 
-Sitio estático mobile-first para **Intel Asistencia, S.A.** (Panamá), construido con [Astro](https://astro.build) 5, HTML semántico, CSS con tokens y JavaScript mínimo (menú móvil, validación del formulario y teléfono animado del hero).
+Sitio estático mobile-first para **Intel Asistencia, S.A.** (Panamá), construido con [Astro](https://astro.build) 5, HTML semántico, CSS con tokens y JavaScript mínimo (menú móvil, validación del formulario, teléfono animado del hero y entrada de las tarjetas de servicios).
 
 > Estado: **desarrollo local / revisión de dirección**. No desplegar a producción sin aprobación (ver `docs/LAUNCH-CHECKLIST.md`).
 
@@ -51,6 +51,7 @@ src/
   components/            ← Header, Hero, PhoneJourney, TrustStrip, ServiceCard, ProcessSteps,
                             PartnerProof, ProviderCTA, ProviderForm, Breadcrumbs, SEOHead, Footer
   scripts/phone-journey.js ← lógica del teléfono animado del hero (módulo externo)
+  scripts/reveal.js      ← entrada escalonada de las tarjetas de servicios al hacer scroll
   pages/                 ← rutas (ver docs/ROUTES.md) + sitemap.xml.ts
 public/
   fonts/redhat-*.woff2            ← Red Hat Display + Red Hat Text autoalojadas (subset latin, variables)

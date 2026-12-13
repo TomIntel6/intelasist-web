@@ -26,9 +26,13 @@ import { services } from '../content/site';
         </div>
         <a href="/servicios" class="link-arrow">Ver todos los servicios <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
-      <div class="grid-3">
+      <div class="grid-3" data-reveal>
         {services.map((s, i) => <ServiceCard service={s} index={i} />)}
       </div>
+      <!-- La entrada escalonada va fuera de .grid-3: Astro renderiza el <script> donde se escribe y dentro alteraría :nth-child -->
+      <script>
+        import '../scripts/reveal.js';
+      </script>
     </div>
   </section>
 
